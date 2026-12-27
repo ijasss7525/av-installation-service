@@ -1,0 +1,222 @@
+<!-- Reviews section, for later. Use it only with REAL reviews.
+1. Paste the <section> above the AREAS section in site/index.html.
+2. Put the CSS below at the end of site/css/style.css.
+3. Replace every sample word and score. -->
+<style>
+  #rev {
+    background: var(--red);
+  }
+  .revs {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 20px;
+    align-items: stretch;
+  }
+  .tag {
+    justify-self: start;
+    background: var(--teal);
+    color: #06211d;
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 1;
+    padding: 6px 9px;
+    border-radius: 3px;
+  }
+  .st {
+    --v: 5;
+    font-size: 20px;
+    line-height: 1;
+    letter-spacing: 2px;
+    justify-self: start;
+    background: linear-gradient(90deg, #ffc46b calc(var(--v) / 5 * 100%), #ffffff3d 0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bars li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    font-size: 15px;
+  }
+  .score i {
+    grid-column: 1/-1;
+    margin-top: 3px;
+    height: 4px;
+    border-radius: 2px;
+    margin-bottom: 6px;
+    background: linear-gradient(90deg, #ffc46b calc(var(--v) / 5 * 100%), #ffffff2e 0);
+  }
+  #rev .car {
+    --edge: 0px;
+    margin-right: calc(-1 * var(--pad));
+    padding-right: var(--pad);
+  }
+  #rev .car li {
+    width: min(80vw, 336px);
+    background: var(--ink);
+    color: #2b060c;
+    border-radius: 4px;
+    padding: 22px;
+    display: grid;
+    gap: 14px;
+    align-content: start;
+    grid-template-rows: auto auto 1fr auto;
+  }
+  #rev .car .st {
+    background-image: linear-gradient(#b3541e, #b3541e);
+  }
+  #rev blockquote {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  #rev .by {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .by b {
+    display: block;
+    font-size: 15px;
+  }
+  .by::before {
+    content: "";
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    flex: none;
+    background:
+      radial-gradient(circle at 50% 38%, #fff1e2 0 21%, #0000 22%),
+      radial-gradient(circle at 50% 100%, #fff1e2 0 42%, #0000 43%), #c98b7d;
+  }
+  .score {
+    background: var(--bg);
+    border-radius: 4px;
+    padding: 22px;
+    display: grid;
+    gap: 10px;
+    align-content: start;
+  }
+  .score strong {
+    font:
+      800 60px/1 "Big Shoulders",
+      sans-serif;
+  }
+  @media (max-width: 860px) {
+    .revs {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #rev .car {
+      --edge: var(--pad);
+    }
+    .score {
+      grid-template-columns: auto 1fr;
+      column-gap: 16px;
+    }
+    .score .tag,
+    .score .bars,
+    .score p {
+      grid-column: 1/-1;
+    }
+    .score .st {
+      align-self: center;
+    }
+  }
+</style>
+<section>
+  above the AREAS section in site/index.html and move the CSS to the end of site/css/style.css. -->
+  <style>
+    #rev{background:var(--red)}.revs{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;align-items:stretch}
+    .tag{justify-self:start;background:var(--teal);color:#06211d;font-weight:600;font-size:13px;line-height:1;padding:6px 9px;border-radius:3px}
+    .score{background:var(--bg);border-radius:4px;padding:22px;display:grid;gap:10px;align-content:start}.score strong{font:800 60px/1 "Big Shoulders",sans-serif}
+    .st{--v:5;font-size:20px;line-height:1;letter-spacing:2px;justify-self:start;background:linear-gradient(90deg,#ffc46b calc(var(--v)/5*100%),#ffffff3d 0);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .bars li{display:grid;grid-template-columns:1fr auto;font-size:15px}.score i{grid-column:1/-1;margin-top:3px;height:4px;border-radius:2px;margin-bottom:6px;background:linear-gradient(90deg,#ffc46b calc(var(--v)/5*100%),#ffffff2e 0)}
+    #rev .car{--edge:0px;margin-right:calc(-1*var(--pad));padding-right:var(--pad)}#rev .car li{width:min(80vw,336px);background:var(--ink);color:#2b060c;border-radius:4px;padding:22px;display:grid;gap:14px;align-content:start;grid-template-rows:auto auto 1fr auto}
+    #rev .car .st{background-image:linear-gradient(#b3541e,#b3541e)}#rev blockquote{margin:0;font-size:17px;line-height:1.5}#rev .by{display:flex;gap:12px;align-items:center;font-size:14px;line-height:1.35}.by b{display:block;font-size:15px}.by::before{content:"";width:42px;height:42px;border-radius:50%;flex:none;background:radial-gradient(circle at 50% 38%,#fff1e2 0 21%,#0000 22%),radial-gradient(circle at 50% 100%,#fff1e2 0 42%,#0000 43%),#c98b7d}
+    #rev .car{--edge:var(--pad)}#area ul{grid-template-columns:minmax(0,1fr);gap:20px}#who .two{row-gap:44px}.cols{grid-template-columns:1fr 1fr}.cols>div:first-child{grid-column:1/-1}
+    .score{grid-template-columns:auto 1fr;column-gap:16px}.score .tag,.score .bars,.score p{grid-column:1/-1}.score .st{align-self:center}}
+  </style>
+  <section class="band" id="rev">
+    <div class="in">
+      <div class="top">
+        <div>
+          <h2>What customers say</h2>
+          <p>Sample words and scores that show the layout. Real reviews go here after the first jobs.</p>
+        </div>
+        <div class="nav" data-for="c-rev">
+          <button aria-label="Previous review">
+            <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></button
+          ><button aria-label="Next review">
+            <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+      </div>
+      <div class="revs">
+        <div class="score">
+          <span class="tag">Sample score</span><strong>4.8</strong
+          ><span class="st" style="--v: 4.8" role="img" aria-label="Sample score, 4.8 out of 5 stars"
+            >★★★★★</span
+          >
+          <p>Your Google rating will show here.</p>
+          <ul class="bars">
+            <li><span>On time</span><b>4.9</b><i style="--v: 4.9"></i></li>
+            <li><span>Neat work</span><b>4.8</b><i style="--v: 4.8"></i></li>
+            <li><span>Support</span><b>4.7</b><i style="--v: 4.7"></i></li>
+          </ul>
+        </div>
+        <ul class="car" id="c-rev" tabindex="0" aria-label="Sample reviews">
+          <li>
+            <span class="tag">Sample review</span
+            ><span class="st" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+            <blockquote>
+              They reached the school on the day they promised, fitted four panels and showed the teachers how
+              to use them.
+            </blockquote>
+            <div class="by">
+              <span><b>Customer name</b>Dealer, Ludhiana</span>
+            </div>
+          </li>
+          <li>
+            <span class="tag">Sample review</span
+            ><span class="st" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+            <blockquote>
+              The cabling is clean and every wire has a label. Our own electrician could follow it.
+            </blockquote>
+            <div class="by">
+              <span><b>Customer name</b>College administrator, Patiala</span>
+            </div>
+          </li>
+          <li>
+            <span class="tag">Sample review</span
+            ><span class="st" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+            <blockquote>
+              Our customer never felt that a different team was doing the installation. Handover photos came
+              the same evening.
+            </blockquote>
+            <div class="by">
+              <span><b>Customer name</b>AV dealer, Chandigarh</span>
+            </div>
+          </li>
+          <li>
+            <span class="tag">Sample review</span
+            ><span class="st" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+            <blockquote>Every seat can hear the speaker now, even under the balcony.</blockquote>
+            <div class="by">
+              <span><b>Customer name</b>Hall manager, Jalandhar</span>
+            </div>
+          </li>
+          <li>
+            <span class="tag">Sample review</span
+            ><span class="st" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+            <blockquote>One call and the display was running again before the morning meeting.</blockquote>
+            <div class="by">
+              <span><b>Customer name</b>Office manager, Jammu</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</section>
