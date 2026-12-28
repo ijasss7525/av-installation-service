@@ -45,6 +45,14 @@ link to it in the menu. The menu links appear twice, once for computers and once
 
 **Add real reviews.** Follow the steps at the top of `later/reviews.html`.
 
+## The second design: the room switches on
+
+`site/room/` is a complete second website, online at `/room/` beside the first one. It uses the same
+`site/contact.js`, so your phone numbers, business name and form key are changed once for both.
+Its words are in `site/room/index.html`, its colours in `site/room/style.css`, and its form in `site/room/form.js`.
+The pictures in `site/room/light/` belong together, so leave them as they are.
+To look at it on your computer, use `npm run preview` and open `/room/`; double-clicking the file is not enough.
+
 ## When you know the web address
 
 In `site/index.html`, find `og:image` and change `img/share.jpg` to the full address, for example
