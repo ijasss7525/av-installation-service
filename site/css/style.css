@@ -1,13 +1,104 @@
-/* ===== COLOURS: change a colour here and it changes everywhere ===== */
+/* ===== COLOURS: five looks for the whole website. The visitor picks one with the Colour button.
+   Blue is the normal one. The 3D scenes have the same list: LOOKS in source/room.js and PLANS in source/plan.js ===== */
 :root {
   color-scheme: dark;
+  --pad: max(5vw, 16px);
+}
+:root,
+:root[data-look="blue"] {
+  --bg: #08202f; /* the darkest areas */
+  --red: #1b5479; /* strong sections: services, reviews, contact */
+  --low: #0e3047; /* dark sections: how a job runs, areas */
+  --ink: #f1f6f9; /* light words and light sections */
+  --soft: #c3dae7; /* quieter light words */
+  --pale: #dcebf4; /* light words on pictures */
+  --teal: #8fd0f2; /* small marks and links on dark */
+  --dark: #0b2636; /* words on light areas */
+  --field: #113f5d; /* boxes of the form */
+  --strong: #1d5b7e; /* PA section and filters */
+  --cloud: #eef2f4; /* behind the products */
+  --room: #dfe9ef; /* walls of the conference room */
+  --deep: #2b6283; /* strong shade over the conference room */
+  --paper: #e9eef0; /* behind the auditorium plan */
+  --print: #1d5b8c; /* the blueprint */
+  --hall: hue-rotate(212deg) saturate(.62); /* turns the red still pictures of the hall into this colour */
+  --even: #2f86bd; /* even sound on the plan */
+}
+:root[data-look="sage"] {
+  --bg: #10231a;
+  --red: #35633f;
+  --low: #1a3626;
+  --ink: #f3f7ef;
+  --soft: #cbdcc8;
+  --pale: #e0ecdc;
+  --teal: #a9dba0;
+  --dark: #14291b;
+  --field: #244a2e;
+  --strong: #3c6a47;
+  --cloud: #eef2eb;
+  --room: #e3e9df;
+  --deep: #45694c;
+  --paper: #ebf0e8;
+  --print: #3f6b47;
+  --hall: hue-rotate(125deg) saturate(.3);
+  --even: #4f9f5f;
+}
+:root[data-look="peach"] {
+  --bg: #2a140c;
+  --red: #8f4929;
+  --low: #43200f;
+  --ink: #fff4ea;
+  --soft: #f0cdb9;
+  --pale: #fbe4d5;
+  --teal: #ffc095;
+  --dark: #32170c;
+  --field: #6d351c;
+  --strong: #93502f;
+  --cloud: #f8f0e8;
+  --room: #f3e6dc;
+  --deep: #93502f;
+  --paper: #f5ece4;
+  --print: #9a5230;
+  --hall: hue-rotate(28deg) saturate(.8);
+  --even: #3f9c97;
+}
+:root[data-look="lavender"] {
+  --bg: #181331;
+  --red: #4f4289;
+  --low: #281f50;
+  --ink: #f6f4fc;
+  --soft: #d5cfec;
+  --pale: #e8e4f6;
+  --teal: #c8bcff;
+  --dark: #1f183c;
+  --field: #3a2f6d;
+  --strong: #5b4f8c;
+  --cloud: #f2f0f6;
+  --room: #e7e5f0;
+  --deep: #5b4f8c;
+  --paper: #eeecf4;
+  --print: #594c8d;
+  --hall: hue-rotate(262deg) saturate(.42);
+  --even: #7f6bd0;
+}
+:root[data-look="red"] {
   --bg: #1c0307;
   --red: #8e1226;
-  --deep: #2c060d;
+  --low: #2c060d;
   --ink: #fff1e2;
   --soft: #f0c9bd;
+  --pale: #ffe7da;
   --teal: #6fe3d2;
-  --pad: max(5vw, 16px);
+  --dark: #2b060c;
+  --field: #5e0a18;
+  --strong: #0f5c63;
+  --cloud: #f0eee9;
+  --room: #f1e7e4;
+  --deep: #8e1226;
+  --paper: #f3ecea;
+  --print: #8e1226;
+  --hall: none;
+  --even: #3f86ad;
 }
 * {
   box-sizing: border-box;
@@ -41,6 +132,9 @@ h1 {
 h2 {
   font-size: clamp(26px, 2.7vw, 34px);
 }
+#shots .shot:first-child h2 {
+  font-size: clamp(30px, 3.5vw, 44px);
+}
 h3 {
   font-size: 22px;
   font-weight: 700;
@@ -68,10 +162,10 @@ header {
   align-items: center;
   gap: 24px;
   padding: 8px var(--pad);
-  background: linear-gradient(#1c0307ee, #1c030700);
+  background: linear-gradient(color-mix(in srgb, var(--bg) 93%, transparent), transparent);
 }
 header.solid {
-  background: #1c0307;
+  background: var(--bg);
 }
 header b {
   font:
@@ -79,7 +173,15 @@ header b {
     sans-serif;
   margin-right: auto;
 }
+header small {
+  display: block;
+  font:
+    500 13px/1.3 Figtree,
+    system-ui,
+    sans-serif;
+}
 header a {
+  white-space: nowrap;
   text-decoration: none;
   font-weight: 500;
   font-size: 15px;
@@ -92,7 +194,7 @@ footer a:hover {
 .go {
   display: inline-block;
   background: var(--ink);
-  color: #3a0610;
+  color: var(--dark);
   border-radius: 4px;
   padding: 0 18px;
   font-weight: 600;
@@ -155,7 +257,6 @@ button {
   width: 100%;
   height: 100%;
   display: block;
-  background: url(../img/hero.jpg) 50% / cover;
 }
 
 /* ===== 3D HALL TEXT ===== */
@@ -179,7 +280,7 @@ button {
   pointer-events: auto;
   justify-self: start;
 }
-.shot:first-child > div {
+#shots .shot:first-child > div {
   max-width: none;
   width: 100%;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
@@ -198,7 +299,7 @@ button {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, #1c0307e0, #1c0307a8 34%, #1c030700 58%);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--bg) 88%, transparent), color-mix(in srgb, var(--bg) 66%, transparent) 34%, transparent 58%);
 }
 .right::before {
   transform: scaleX(-1);
@@ -207,7 +308,7 @@ button {
   justify-content: flex-end;
 }
 .shot p {
-  color: #ffe7da;
+  color: var(--pale);
 }
 @media (max-width: 760px) {
   .shot,
@@ -215,7 +316,7 @@ button {
     align-items: flex-end;
     padding-bottom: 5vh;
   }
-  .shot:first-child > div {
+  #shots .shot:first-child > div {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
   }
@@ -225,8 +326,715 @@ button {
     content: "";
     position: absolute;
     inset: 45% 0 0;
-    background: linear-gradient(#1c030700, #1c0307d9 45%);
+    background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 85%, transparent) 45%);
     z-index: -1;
+  }
+}
+
+/* ===== SCREENS THAT CHANGE SIDEWAYS: the plan, the conference room and the hall ===== */
+.stage {
+  --glow: var(--teal);
+  position: relative;
+  z-index: 1;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+  overscroll-behavior-x: contain;
+}
+.stage > .shot {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  min-height: 0;
+  padding-inline: max(var(--pad), 78px);
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.45s,
+    visibility 0s 0.45s;
+}
+.stage > .shot.on {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.6s 0.25s;
+}
+.stage > .shot:first-of-type:not(.mid) {
+  padding-bottom: 92px;
+}
+/* the words glide in from the side the visitor is going to */
+.stage > .shot > div > * {
+  transform: translateX(90px);
+  transition: transform 0.5s cubic-bezier(0.5, 0, 0.8, 0.4);
+}
+.stage > .shot.before > div > * {
+  transform: translateX(-90px);
+}
+.stage > .shot.on > div > * {
+  transform: none;
+  transition: transform 1s cubic-bezier(0.16, 0.8, 0.24, 1) 0.2s;
+}
+.stage > .shot.on > div > :nth-child(2) {
+  transition-delay: 0.28s;
+}
+.stage > .shot.on > div > :nth-child(n + 3) {
+  transition-delay: 0.36s;
+}
+.arrow {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  width: 50px;
+  height: 50px;
+  margin-top: -25px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 55%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--shade, var(--bg)) 62%, transparent);
+  color: var(--ink);
+  transition:
+    background-color 0.25s,
+    color 0.25s,
+    opacity 0.3s,
+    transform 0.25s;
+}
+.arrow svg {
+  width: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.next {
+  right: 14px;
+}
+.back {
+  left: 14px;
+}
+.back svg {
+  transform: scaleX(-1);
+}
+.arrow:hover {
+  background: var(--ink);
+  color: #10181a;
+}
+.next:active {
+  transform: translateX(4px);
+}
+.back:active {
+  transform: translateX(-4px);
+}
+.arrow:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+.row {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 10px;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  pointer-events: none;
+}
+.row button {
+  pointer-events: auto;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  min-height: 48px;
+  min-width: 92px;
+  padding: 0 4px;
+  font-size: 14px;
+  opacity: 0.82;
+  text-shadow: 0 0 10px #000a, 0 1px 3px #000c;
+}
+.row button::after {
+  content: "";
+  display: block;
+  height: 3px;
+  margin-top: 6px;
+  border-radius: 2px;
+  /* the second line fills over the first while the page waits to change the slide (js/site.js) */
+  background:
+    linear-gradient(var(--ink), var(--ink)) 0 0 / 0 100% no-repeat,
+    linear-gradient(90deg, var(--glow) 50%, color-mix(in srgb, var(--ink) 38%, transparent) 50%) 100% 0 / 200.5% 100%;
+  transition: background-position 0.7s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.row button:hover,
+.row button[aria-current] {
+  opacity: 1;
+}
+.row button[aria-current]::after {
+  background-position: 0 0, 0 0;
+  background-size: calc(var(--wait, 0) * 100%) 100%, 200.5% 100%;
+}
+.row {
+  transition: opacity 0.25s;
+}
+.past .row {
+  opacity: 0;
+}
+.row .hold {
+  min-width: 48px;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+.row .hold::after {
+  content: none;
+}
+.row .hold svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+@media (max-width: 760px) {
+  .stage > .shot,
+  .stage > .shot:first-of-type:not(.mid) {
+    padding: 0 var(--pad) 74px;
+  }
+  .arrow {
+    top: 34%;
+    width: 46px;
+    height: 46px;
+  }
+  .next {
+    right: 10px;
+  }
+  .back {
+    left: 10px;
+  }
+  .row {
+    padding: 0 var(--pad);
+  }
+  .row button {
+    min-width: 30px;
+    flex: 0 1 44px;
+    padding: 0 3px;
+  }
+  .row span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .row button::after {
+    margin: 0;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  /* a small nudge until the visitor has used an arrow once */
+  .stage:not(.used) .next svg {
+    animation: nudge 2.4s 3s 4 ease-in-out;
+  }
+  @keyframes nudge {
+    12% {
+      transform: translateX(5px);
+    }
+    24% {
+      transform: none;
+    }
+    36% {
+      transform: translateX(5px);
+    }
+    48% {
+      transform: none;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage .shot,
+  .stage .shot > div > * {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ===== CONFERENCE ROOM: dark words over the bright live 3D room.
+   --room is the wall, --deep the strong shade of the chosen colour. source/room.js has the same list (LOOKS) ===== */
+:is(#conf, #plan) {
+  --glow: var(--deep);
+  --shade: #ffffff;
+  --ink: var(--dark);
+  --teal: var(--deep);
+  z-index: 2;
+  background: var(--room);
+  color: var(--ink);
+}
+:is(#conf, #plan) img,
+#room {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#room {
+  opacity: 0;
+  transition: opacity 0.9s;
+}
+:is(#conf, #plan).live #room {
+  opacity: 1;
+}
+:is(#conf, #plan) .shot p {
+  color: color-mix(in srgb, var(--dark) 84%, #fff);
+}
+:is(#conf, #plan) .mid::before {
+  background: linear-gradient(90deg, var(--room), color-mix(in srgb, var(--room) 93%, transparent) 32%, transparent 55%);
+}
+:is(#conf, #plan)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 110px;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--room) 90%, transparent));
+  pointer-events: none;
+}
+:is(#conf, #plan) .shot > div {
+  max-width: min(480px, 40vw);
+}
+:is(#conf, #plan) .shot h1 {
+  font-size: clamp(36px, 4.7vw, 68px);
+  line-height: 0.98;
+}
+:is(#conf, #plan) .shot h2 {
+  font-size: clamp(32px, 4vw, 58px);
+  line-height: 1;
+}
+:is(#conf, #plan) .go {
+  background: var(--deep);
+  color: #fff;
+}
+:is(#conf, #plan) .go:hover {
+  background: var(--dark);
+}
+:is(#conf, #plan) button.go {
+  border: 0;
+  pointer-events: auto;
+}
+:is(#conf, #plan) .note {
+  font-size: 15px;
+}
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 22px;
+}
+.mode {
+  justify-self: start;
+  display: flex;
+  border: 1.5px solid color-mix(in srgb, var(--deep) 45%, transparent);
+  border-radius: 999px;
+  padding: 4px;
+  pointer-events: auto;
+  background: #ffffffb3;
+}
+.mode button {
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+  min-height: 44px;
+  padding: 0 24px;
+}
+.mode button[aria-pressed="true"] {
+  background: var(--deep);
+  color: #fff;
+}
+@media (max-aspect-ratio: 4/5) and (min-width: 761px) {
+  /* tablets held upright: the room above, the words under it */
+  :is(#conf, #plan) .shot {
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding-bottom: 120px;
+  }
+  :is(#conf, #plan) .shot > div {
+    max-width: 560px;
+  }
+  :is(#conf, #plan) .mid::before {
+    inset: 46% 0 0;
+    transform: none;
+    background: linear-gradient(transparent, color-mix(in srgb, var(--room) 92%, transparent) 34%, var(--room));
+  }
+}
+header.teal {
+  --teal: var(--deep);
+  color: var(--dark);
+  background: linear-gradient(color-mix(in srgb, var(--room) 94%, transparent), transparent);
+}
+header.teal .go {
+  background: var(--deep);
+  color: #fff;
+}
+header.teal .go:hover {
+  background: var(--dark);
+}
+header.teal #menu div {
+  background: #fff;
+  border-color: color-mix(in srgb, var(--dark) 20%, transparent);
+}
+@media (max-width: 760px) {
+  :is(#conf, #plan) .shot > div {
+    max-width: none;
+    gap: 12px;
+  }
+  :is(#conf, #plan) .shot h1,
+  :is(#conf, #plan) .shot h2 {
+    font-size: clamp(31px, 9.4vw, 54px);
+  }
+  :is(#conf, #plan) .mid::before {
+    inset: 36% 0 0;
+    background: linear-gradient(transparent, color-mix(in srgb, var(--room) 93%, transparent) 32%, var(--room));
+  }
+}
+
+/* ===== COLOUR BUTTON in the top menu ===== */
+#looks {
+  position: relative;
+}
+#looks summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 44px;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 44px;
+}
+#looks summary::-webkit-details-marker {
+  display: none;
+}
+#looks summary::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent);
+  background: conic-gradient(#8db9d3 0 20%, #a3bd9c 0 40%, #ebb394 0 60%, #b3a9d6 0 80%, #b3293f 0);
+}
+#looks div {
+  position: absolute;
+  right: 0;
+  top: 52px;
+  display: grid;
+  width: 190px;
+  padding: 6px;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 6px 24px #0003;
+}
+#looks button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--dark);
+  text-align: left;
+}
+#looks button:hover {
+  background: #0000000f;
+}
+#looks button::before {
+  content: "";
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--c);
+}
+#looks button[aria-pressed="true"]::after {
+  content: "";
+  margin-left: auto;
+  width: 13px;
+  height: 7px;
+  margin-top: -5px;
+  border: solid currentColor;
+  border-width: 0 0 2.5px 2.5px;
+  rotate: -45deg;
+}
+/* the still pictures are blue, so the other looks start with a plain background */
+:root[data-look]:not([data-look="blue"]) :is(#conf, #plan):not(.flat) picture {
+  display: none;
+}
+/* keeps the browser from cutting a strip off the hall while the conference room slides away above it */
+#conf {
+  border-radius: 1px;
+  overflow: clip;
+}
+#gl:not(.live),
+#work img[src$=".jpg"] {
+  filter: var(--hall);
+}
+@media (max-width: 760px) {
+  #looks summary {
+    font-size: 0;
+    gap: 0;
+  }
+  #looks div {
+    right: -60px;
+  }
+}
+:is(#conf, #plan) .shot > div > p {
+  max-width: 34ch;
+}
+:is(#conf, #plan) .row button {
+  text-shadow: none;
+}
+:is(#conf, #plan) .arrow:hover {
+  color: #fff;
+}
+
+/* ===== PLANNING: the blueprint and the model (source/plan.js) ===== */
+#plan,
+header.blue {
+  --room: var(--paper);
+  --deep: var(--print);
+}
+#plan #model {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.7s;
+}
+#plan.live #model {
+  opacity: 1;
+}
+#plan .shot > div {
+  max-width: min(440px, 36vw);
+}
+#plan .shot h1 {
+  font-size: clamp(34px, 4.3vw, 62px);
+}
+#plan .mid::before {
+  background: linear-gradient(90deg, var(--room), color-mix(in srgb, var(--room) 88%, transparent) 26%, transparent 46%);
+  transition: opacity 0.6s;
+}
+#plan .shot h2 {
+  font-size: clamp(28px, 3.4vw, 50px);
+}
+#plan::after {
+  height: 130px;
+  background: linear-gradient(transparent, var(--room) 92%);
+}
+/* a name with a short line down to the part it belongs to */
+.pin {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  padding: 2px 9px;
+  border-radius: 3px;
+  background: #fff;
+  color: var(--dark);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 1px 6px color-mix(in srgb, var(--dark) 20%, transparent);
+  transition: opacity 0.4s;
+}
+.pin::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 1.5px;
+  height: 14px;
+  background: var(--dark);
+}
+.try {
+  display: grid;
+  gap: 2px;
+  pointer-events: auto;
+  color: var(--ink);
+}
+@media (min-width: 761px) {
+  .try {
+    max-width: 350px;
+  }
+}
+.try label {
+  font-weight: 600;
+}
+.try output {
+  font-weight: 600;
+  color: var(--deep);
+  font-variant-numeric: tabular-nums;
+}
+.try input {
+  --at: 50%;
+  border: 0;
+  padding: 0;
+  min-height: 0;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: none;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.try input:active {
+  cursor: grabbing;
+}
+.try input::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--deep) var(--at), color-mix(in srgb, var(--deep) 26%, transparent) var(--at));
+}
+.try input::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--deep) var(--at), color-mix(in srgb, var(--deep) 26%, transparent) var(--at));
+}
+.try input::-webkit-slider-thumb {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -11px;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: var(--deep);
+  box-shadow: 0 1px 6px #0006;
+}
+.try input::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: var(--deep);
+  box-shadow: 0 1px 6px #0006;
+}
+.ends {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 500;
+}
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  font-size: 14px;
+  color: var(--ink);
+}
+.key li::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 7px;
+  border-radius: 3px;
+  background: var(--c);
+  vertical-align: -1px;
+}
+/* standing in the hall: only the view and the way back */
+#stand {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 76px;
+  translate: -50% 0;
+  visibility: hidden;
+}
+#plan.standing #stand {
+  visibility: visible;
+}
+#plan.standing .arrow {
+  visibility: hidden;
+}
+#plan.standing .shot {
+  opacity: 0;
+  visibility: hidden;
+}
+/* the evening */
+#plan.night {
+  --ink: #fff6ec;
+  --room: var(--bg);
+  --deep: #ffb27a;
+  --shade: var(--bg);
+}
+#plan.night .shot p {
+  color: var(--pale);
+}
+#plan.night .go {
+  color: var(--dark);
+}
+#plan.night .go:hover {
+  background: #fff;
+}
+#plan.night .arrow:hover {
+  color: var(--bg);
+}
+#plan .shot :is(h2, p, label, .ends) {
+  transition:
+    color 0.6s,
+    transform 1s cubic-bezier(0.16, 0.8, 0.24, 1) 0.2s;
+}
+/* no 3D on this device: the picture stays, and what needs the 3D is hidden */
+#plan.flat :is(.try, .key, #from-back) {
+  display: none;
+}
+@media (max-width: 760px) {
+  #plan .shot > div {
+    max-width: none;
+    gap: 9px;
+  }
+  #plan .shot h1,
+  #plan .shot h2 {
+    font-size: clamp(28px, 8.2vw, 48px);
+  }
+  #plan .mid::before {
+    inset: 40% 0 0;
+    background: linear-gradient(transparent, color-mix(in srgb, var(--room) 94%, transparent) 30%, var(--room));
+  }
+  #plan .arrow {
+    top: 43%;
+  }
+  .pin {
+    font-size: 12px;
+    padding: 1px 6px;
+  }
+}
+@media (max-aspect-ratio: 4/5) and (min-width: 761px) {
+  #plan .mid::before {
+    background: linear-gradient(transparent, color-mix(in srgb, var(--room) 92%, transparent) 34%, var(--room));
+  }
+  #plan .shot > div {
+    max-width: 560px;
+  }
+}
+@media (max-width: 760px) and (max-height: 720px) {
+  .pin {
+    display: none;
+  }
+  #plan .arrow {
+    top: 27%;
+  }
+  #plan .mid::before {
+    inset: 28% 0 0;
   }
 }
 
@@ -325,7 +1133,7 @@ button {
   content: "";
   position: absolute;
   inset: 30% 0 0;
-  background: linear-gradient(#1c030700, #1c0307f2 62%);
+  background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 95%, transparent) 62%);
 }
 #work li > div {
   position: relative;
@@ -337,7 +1145,7 @@ button {
 #work li p {
   font-size: 15px;
   line-height: 1.5;
-  color: #ffe7da;
+  color: var(--pale);
 }
 #work li a {
   font-weight: 600;
@@ -385,7 +1193,7 @@ button {
 
 /* ===== HOW A JOB RUNS ===== */
 #how {
-  background: var(--deep);
+  background: var(--low);
 }
 #how ol {
   display: grid;
@@ -410,7 +1218,7 @@ button {
 /* ===== ROOM GUIDE ===== */
 #rooms {
   background: var(--ink);
-  color: #2b060c;
+  color: var(--dark);
 }
 #rooms .top p {
   max-width: 62ch;
@@ -420,7 +1228,7 @@ button {
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.1fr) minmax(0, 1.6fr);
   gap: 10px 40px;
   padding: 22px 0;
-  border-top: 1px solid #2b060c33;
+  border-top: 1px solid color-mix(in srgb, var(--dark) 20%, transparent);
 }
 .room h3 {
   color: var(--red);
@@ -441,31 +1249,11 @@ button {
 }
 
 /* ===== AREAS ===== */
-#area {
-  background: var(--deep);
-}
-#area ul {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
-  margin-top: 26px;
-}
-#area li {
-  border-top: 3px solid var(--teal);
-  padding-top: 14px;
-}
-#area h3 {
-  font-size: 26px;
-  margin-bottom: 6px;
-}
-#area p {
-  color: var(--soft);
-}
 
 /* ===== QUESTIONS ===== */
 #faq {
   background: var(--ink);
-  color: #2b060c;
+  color: var(--dark);
 }
 #faq .in {
   display: grid;
@@ -473,7 +1261,7 @@ button {
   gap: 20px 56px;
 }
 #faq details {
-  border-bottom: 1px solid #2b060c33;
+  border-bottom: 1px solid color-mix(in srgb, var(--dark) 20%, transparent);
 }
 #faq summary {
   font-weight: 600;
@@ -537,7 +1325,7 @@ textarea {
     16px/1.4 Figtree,
     sans-serif;
   color: var(--ink);
-  background: #5e0a18;
+  background: var(--field);
   border: 1px solid #ffffff66;
   border-radius: 4px;
   padding: 10px 12px;
@@ -546,7 +1334,7 @@ textarea {
 }
 form button {
   background: var(--ink);
-  color: #3a0610;
+  color: var(--dark);
   border: 0;
   border-radius: 4px;
   min-height: 48px;
@@ -665,10 +1453,6 @@ footer li a {
   #talk .in {
     grid-template-columns: minmax(0, 1fr);
   }
-  #area ul {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-  }
   #who .two {
     row-gap: 44px;
   }
@@ -701,5 +1485,599 @@ footer li a {
   }
   #work li {
     height: 400px;
+  }
+}
+
+/* ===== CUSTOMER REVIEWS ===== */
+#rev {
+  background: var(--red);
+}
+.revs {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+.tag {
+  justify-self: start;
+  background: var(--teal);
+  color: var(--dark);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1;
+  padding: 6px 9px;
+  border-radius: 3px;
+}
+.st {
+  --v: 5;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: 2px;
+  justify-self: start;
+  background: linear-gradient(90deg, #ffc46b calc(var(--v) / 5 * 100%), #ffffff3d 0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.bars li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  font-size: 15px;
+}
+.score i {
+  grid-column: 1/-1;
+  margin-top: 3px;
+  height: 4px;
+  border-radius: 2px;
+  margin-bottom: 6px;
+  background: linear-gradient(90deg, #ffc46b calc(var(--v) / 5 * 100%), #ffffff2e 0);
+}
+#rev .car {
+  --edge: 0px;
+  margin-right: calc(-1 * var(--pad));
+  padding-right: var(--pad);
+}
+#rev .car li {
+  width: min(80vw, 336px);
+  background: var(--ink);
+  color: var(--dark);
+  border-radius: 4px;
+  padding: 22px;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  grid-template-rows: auto auto 1fr auto;
+}
+#rev .car .st {
+  background-image: linear-gradient(#b3541e, #b3541e);
+}
+#rev blockquote {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+}
+#rev .by {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.by b {
+  display: block;
+  font-size: 15px;
+}
+.by::before {
+  content: "";
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  flex: none;
+  background:
+    radial-gradient(circle at 50% 38%, var(--ink) 0 21%, #0000 22%),
+    radial-gradient(circle at 50% 100%, var(--ink) 0 42%, #0000 43%), var(--soft);
+}
+.score {
+  background: var(--bg);
+  border-radius: 4px;
+  padding: 22px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.score strong {
+  font:
+    800 60px/1 "Big Shoulders",
+    sans-serif;
+}
+@media (max-width: 860px) {
+  .revs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #rev .car {
+    --edge: var(--pad);
+  }
+  .score {
+    grid-template-columns: auto 1fr;
+    column-gap: 16px;
+  }
+  .score .tag,
+  .score .bars,
+  .score p {
+    grid-column: 1/-1;
+  }
+  .score .st {
+    align-self: center;
+  }
+}
+
+/* keeps phone numbers on one line in the footer */
+#foot a {
+  white-space: nowrap;
+}
+
+/* podium and CCTV steps on an upright tablet: words below the picture */
+@media (min-width: 761px) and (max-aspect-ratio: 4/5) {
+  .low {
+    align-items: flex-end;
+    padding-bottom: 8vh;
+  }
+}
+
+/* ===== MOUSE EFFECTS ===== */
+#tip {
+  position: fixed;
+  z-index: 4;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  border-radius: 4px;
+  padding: 6px 11px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+#tip[data-room="1"] {
+  background: #fffffff2;
+  color: var(--dark);
+}
+#tip.on {
+  opacity: 1;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #work img {
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  #work li:hover img {
+    transform: scale(1.07) translate(var(--tx, 0), var(--ty, 0));
+  }
+  /* a soft spotlight that follows the mouse over a service card */
+  #work li::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 30%), #ffd9b82e, #ffd9b800);
+  }
+  #work li:hover::before {
+    opacity: 1;
+  }
+}
+
+/* the full menu needs this much room, otherwise it folds into the Menu button */
+@media (max-width: 1270px) {
+  header > a:not(.go) {
+    display: none;
+  }
+  #menu {
+    display: block;
+  }
+}
+
+/* the still picture behind the 3D hall, loaded only when the hall is near */
+#gl.near {
+  background: url(../img/hero.jpg) 50% / cover;
+}
+
+/* ===== CONFERENCE SYSTEM, PA AND PRODUCTS: Cloud Dancer white and Transformative Teal, the colours of 2026 ===== */
+#pa,
+#products {
+    --coral: #d5492b;
+}
+header {
+  transition: background-color 0.3s;
+}
+#products :focus-visible {
+  outline-color: var(--strong);
+}
+.pic {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--dark) 12%, var(--cloud));
+}
+.pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* PA */
+#pa {
+  background: var(--strong);
+  color: #fff;
+}
+.desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr);
+  gap: 16px 64px;
+  align-items: start;
+}
+.mic {
+  position: relative;
+  display: grid;
+  gap: 14px;
+}
+.mic::after {
+  /* the cable from the microphone to the zones */
+  content: "";
+  position: absolute;
+  left: 100%;
+  top: 36%;
+  width: 64px;
+  height: 3px;
+  background: linear-gradient(90deg, #fff 0 30%, #ffffff40 30% 100%) 0 / 200% 100%;
+  opacity: 0.35;
+}
+.desk.live .mic::after {
+  opacity: 1;
+  animation: cable 0.7s linear infinite;
+}
+@keyframes cable {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+#all-zones,
+#more {
+  min-height: 48px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--cloud);
+  color: var(--dark);
+  padding: 0 20px;
+}
+#all-zones[aria-pressed="true"] {
+  background: #ffb59f;
+}
+.zones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.zones button {
+  display: grid;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  font-weight: 400;
+}
+.zones .pic {
+  margin-bottom: 12px;
+}
+.zones b,
+#shelf b {
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.3;
+}
+.zones i,
+#shelf i {
+  font-style: normal;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.zones i {
+  color: var(--pale);
+}
+.zones .pic::before,
+.zones .pic::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 46%;
+  width: 46%;
+  aspect-ratio: 1;
+  margin: -23% 0 0 -23%;
+  border-radius: 50%;
+  border: 3px solid var(--coral);
+  opacity: 0;
+}
+.zones [aria-pressed="true"] .pic {
+  box-shadow: 0 0 0 4px #ffb59f;
+}
+.zones [aria-pressed="true"] .pic::before,
+.zones [aria-pressed="true"] .pic::after {
+  animation: call 1.5s ease-out infinite;
+}
+.zones [aria-pressed="true"] .pic::after {
+  animation-delay: 0.75s;
+}
+@keyframes call {
+  from {
+    transform: scale(0.5);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2.3);
+    opacity: 0;
+  }
+}
+
+/* products */
+#products {
+  background: var(--cloud);
+  color: var(--dark);
+}
+#products .top {
+  flex-wrap: wrap;
+}
+.sets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sets button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid color-mix(in srgb, var(--strong) 40%, transparent);
+  border-radius: 999px;
+  background: none;
+  color: var(--dark);
+  font-size: 15px;
+}
+.sets button:hover {
+  border-color: var(--strong);
+}
+.sets [aria-pressed="true"] {
+  background: var(--strong);
+  border-color: var(--strong);
+  color: #fff;
+}
+#shelf {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  gap: 26px 16px;
+}
+#shelf:not(.short) .big,
+#shelf .lead {
+  grid-area: span 2 / span 2;
+}
+#shelf:not(.short) .big b,
+#shelf .lead b {
+  font-size: 24px;
+}
+#shelf:not(.short) .big i,
+#shelf .lead i {
+  font-size: 17px;
+}
+#shelf a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-decoration: none;
+}
+#shelf b {
+  margin-top: 10px;
+}
+#shelf a:hover b {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#shelf i {
+  color: color-mix(in srgb, var(--dark) 78%, var(--cloud));
+}
+#shelf .pic.ready::after {
+  /* seven views of the product in one strip; site.js picks the view under the mouse */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--strip) calc(var(--view, 2) * 100% / 6) 50% / 700% 100%;
+}
+#shelf [hidden],
+#shelf.short li:not(.first) {
+  display: none;
+}
+#more {
+  display: block;
+  margin: 32px auto 0;
+  background: var(--strong);
+  color: #fff;
+}
+#more[hidden] {
+  display: none;
+}
+@media (max-width: 1000px) {
+  #shelf {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 860px) {
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mic {
+    grid-template-columns: 120px minmax(0, 1fr);
+    align-items: center;
+  }
+  .mic::after {
+    display: none;
+  }
+  .zones {
+    gap: 12px;
+  }
+}
+@media (hover: none) {
+  .mouse {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  #shelf.short li.first-phone {
+    display: list-item;
+  }
+  #shelf li.big.big {
+    grid-area: auto;
+  }
+  #shelf li.big.big b {
+    font-size: 17px;
+  }
+  #shelf li.big.big i {
+    font-size: 15px;
+  }
+  #shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 12px;
+  }
+  .zones {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .zones button {
+    grid-template-columns: 110px minmax(0, 1fr);
+    column-gap: 16px;
+    align-content: center;
+  }
+  .zones .pic {
+    grid-row: span 2;
+    margin: 0;
+  }
+  .zones b {
+    align-self: end;
+  }
+  .sets {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: calc(-1 * var(--pad));
+    padding-inline: var(--pad);
+  }
+  .sets button {
+    flex: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zones .pic::before,
+  .zones .pic::after,
+  .mic::after {
+    animation: none !important;
+  }
+}
+@media (max-width: 360px) {
+  header {
+    gap: 12px;
+  }
+  header .go {
+    padding-inline: 12px;
+  }
+  header b {
+    font-size: 18px;
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  /* keeps the floor behind the words dark while the hall comes into view */
+  #shots::after {
+    content: "";
+    position: fixed;
+    inset: 62% 0 0;
+    background: linear-gradient(transparent, var(--bg) 45%);
+    pointer-events: none;
+  }
+}
+/* real photos under the products */
+.real {
+  margin-top: clamp(48px, 6vw, 80px);
+}
+.real > p {
+  max-width: 62ch;
+  margin: 8px 0 22px;
+}
+.real ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 16px;
+}
+.real li {
+  display: flex;
+  flex-direction: column;
+}
+.real .lead {
+  grid-area: span 2 / span 2;
+}
+.real span {
+  display: block;
+  overflow: hidden;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--dark) 12%, var(--cloud));
+}
+.real .lead span {
+  flex: 1;
+}
+.real img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.real b {
+  margin-top: 10px;
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.3;
+}
+.real i {
+  font-style: normal;
+  font-size: 15px;
+  line-height: 1.4;
+  color: color-mix(in srgb, var(--dark) 78%, var(--cloud));
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .real img {
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .real li:hover img {
+    transform: scale(1.05);
+  }
+}
+@media (max-width: 860px) {
+  .real ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+  }
+  .real .lead {
+    grid-area: auto / span 2;
+  }
+}
+
+@media (max-width: 480px) {
+  header small {
+    display: none;
   }
 }

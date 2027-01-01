@@ -2,68 +2,210 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>AV installation and repair in Punjab, Chandigarh and J&amp;K</title>
+    <title>Auditorium planning and AV installation in Punjab, Chandigarh and J&amp;K</title>
+    <meta name="claude:search" content="Website of TechSolutionz, an audio video installation and service company. It opens with a blueprint that rises into a 3D auditorium, where visitors move speakers and lights, resize the screen and pick the colour of the website, then shows a 3D conference room and hall, products, services, AMC and an enquiry form." />
     <meta
       name="description"
-      content="Installation and repair of LED walls, projectors, interactive panels, sound and video conferencing in Punjab, Chandigarh and J&amp;K, for dealers, schools, halls and offices."
+      content="Auditorium planning, installation, repair and AMC for conference systems, PA, hall sound, lighting, LED walls, interactive panels and CCTV in Punjab, Chandigarh and J&amp;K, for dealers, schools, halls and offices."
     />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%238e1226'/%3E%3Crect x='5' y='8' width='22' height='13' rx='1.5' fill='%23fff1e2'/%3E%3Cpath d='M11 26h10' stroke='%236fe3d2' stroke-width='3'/%3E%3C/svg%3E"
     />
-    <meta name="theme-color" content="#1c0307" />
+    <meta name="theme-color" content="#e9eef0" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="AV installation and repair in Punjab, Chandigarh and J&amp;K" />
+    <meta property="og:title" content="Auditorium planning and AV installation in Punjab, Chandigarh and J&amp;K" />
     <meta
       property="og:description"
-      content="LED walls, projectors, interactive panels, sound and video conferencing. For dealers, schools, halls and offices."
+      content="We plan, install and look after halls: sound, lighting, conference systems, PA, LED walls, interactive panels and CCTV, with yearly AMC. For dealers, schools, halls and offices."
     />
     <meta property="og:image" content="https://ijasss7525.github.io/av-installation-service/img/share.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="image" href="img/plan/wide.webp" media="(min-aspect-ratio: 4/5)" fetchpriority="high" />
+    <link rel="preload" as="image" href="img/plan/tall.webp" media="not all and (min-aspect-ratio: 4/5)" fetchpriority="high" />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@700;800&family=Figtree:wght@400;500;600&display=swap"
     />
+    <script src="js/look.js"></script>
     <link rel="stylesheet" href="css/style.css" />
     <script defer src="contact.js"></script>
     <script defer src="js/site.js"></script>
-    <script defer src="js/hall.js"></script>
+    <!-- js/scenes.js (both 3D scenes) is loaded by site.js after the first picture is on the screen -->
   </head>
   <body>
-    <canvas id="gl" aria-hidden="true"></canvas><span id="wait">Loading the 3D hall</span>
+    <canvas id="gl" aria-hidden="true"></canvas><span id="wait" hidden>Loading the 3D hall</span>
+    <span id="tip" aria-hidden="true"></span>
 
     <!-- ===== TOP MENU: the links appear twice, for computers and for phones ===== -->
-    <header>
-      <b data-name>AV Installation &amp; Service</b><a href="#work">Services</a><a href="#who">For dealers</a
-      ><a href="#how">How we work</a><a href="#rooms">Room guide</a><a href="#area">Areas</a
-      ><a href="#faq">Questions</a>
+    <header class="teal">
+      <b><span data-name></span><small>AV installation and service</small></b><a href="expertise.html">Expertise</a><a href="#work">Services</a><a href="#products">Products</a><a href="#who">For dealers</a
+      ><a href="#how">How we work</a><a href="#rooms">Room guide</a><a href="#faq">Questions</a>
+      <details id="looks">
+        <summary>Colour</summary>
+        <div>
+          <button type="button" data-look-to="blue" style="--c: #8db9d3">Blue</button><button type="button" data-look-to="sage" style="--c: #a3bd9c">Sage green</button
+          ><button type="button" data-look-to="peach" style="--c: #ebb394">Peach</button><button type="button" data-look-to="lavender" style="--c: #b3a9d6">Lavender</button
+          ><button type="button" data-look-to="red" style="--c: #b3293f">Stage red</button>
+        </div>
+      </details>
       <details id="menu">
         <summary>Menu</summary>
         <div>
-          <a href="#work">Services</a><a href="#who">For dealers</a><a href="#how">How we work</a
-          ><a href="#rooms">Room guide</a><a href="#area">Areas</a><a href="#faq">Questions</a>
+          <a href="expertise.html">Expertise</a><a href="#work">Services</a><a href="#products">Products</a><a href="#who">For dealers</a><a href="#how">How we work</a
+          ><a href="#rooms">Room guide</a><a href="#faq">Questions</a>
         </div>
       </details>
       <a class="go" href="#talk">Contact</a>
     </header>
     <main>
-      <!-- ===== 3D HALL: the words over the animation. Keep these five sections; you can change their text ===== -->
-      <div id="shots">
-        <section class="shot">
+      <!-- ===== PLANNING: the first screens, over a blueprint that rises into a 3D hall (source/plan.js).
+           Keep these five sections; you can change their text. data-label is the name in the row at the bottom ===== -->
+      <section id="plan" class="stage" aria-label="Auditorium planning">
+        <picture>
+          <source media="(min-aspect-ratio: 4/5)" srcset="img/plan/wide.webp" />
+          <img src="img/plan/tall.webp" alt="A blueprint of an auditorium with its stage, speakers and lights" fetchpriority="high" />
+        </picture>
+        <canvas id="model" aria-hidden="true"></canvas>
+        <div class="shot mid on" data-label="Plan">
           <div>
-            <h1>Audio video installation for halls, schools and offices</h1>
+            <h1>We plan, install and look after auditoriums</h1>
+            <p>
+              Speakers, lights, screen and podium each get their exact place on the drawing, before anything goes on a wall.
+              For schools, colleges, offices and halls in Punjab, Chandigarh and Jammu &amp; Kashmir.
+            </p>
+            <div class="acts">
+              <a class="go" href="#talk" data-kind="Auditorium planning">Ask for a site visit</a>
+              <a class="txt" href="expertise.html">See our expertise</a>
+            </div>
+          </div>
+        </div>
+        <div class="shot mid" data-label="Sound">
+          <div>
+            <h2>Sound that is even in the whole hall</h2>
+            <p>Hung too low, speakers are harsh near the stage and weak at the back. Move them and watch the colours.</p>
+            <div class="try">
+              <label for="t-high">Speaker height</label>
+              <input id="t-high" data-set="high" type="range" min="2.6" max="8.2" step="0.1" value="6.8" />
+              <output for="t-high" aria-live="polite"></output>
+            </div>
+            <ul class="key" aria-label="Sound levels"><li style="--c: #ef5f3c">Too loud</li><li style="--c: var(--even)">Even</li><li style="--c: #b9c3ca">Too quiet</li></ul>
+          </div>
+        </div>
+        <div class="shot mid" data-label="Light">
+          <div>
+            <h2>Light on the stage, never on the screen</h2>
+            <p>Hung too flat, stage light washes out the LED wall. Move the lights and watch the picture.</p>
+            <div class="try">
+              <label for="t-angle">Light angle</label>
+              <input id="t-angle" data-set="angle" type="range" min="8" max="84" step="1" value="45" />
+              <output for="t-angle" aria-live="polite"></output>
+            </div>
+          </div>
+        </div>
+        <div class="shot mid" data-label="Screen">
+          <div>
+            <h2>A screen large enough for the hall</h2>
+            <p>Slides can be read from up to six picture heights away. Change the screen and see how far it reaches.</p>
+            <div class="try">
+              <label for="t-tall">Picture height</label>
+              <input id="t-tall" data-set="tall" type="range" min="1.6" max="4.3" step="0.1" value="4.3" />
+              <output for="t-tall" aria-live="polite"></output>
+            </div>
+            <div class="acts"><button type="button" class="go" id="from-back">See it from the back</button></div>
+          </div>
+        </div>
+        <div class="shot mid" data-label="Show time">
+          <div>
+            <h2>From the drawing to the first show</h2>
+            <p>One team stays with your hall from the first line on paper, and looks after it in the years that follow.</p>
+            <div class="try">
+              <label for="t-time">Move through the project</label>
+              <input id="t-time" data-set="time" type="range" min="0" max="1" step="0.01" value="1" />
+              <div class="ends" aria-hidden="true"><span>Drawing</span><span>Model</span><span>Show time</span></div>
+            </div>
+            <div class="acts"><a class="go" href="#talk" data-kind="Auditorium planning">Plan my hall</a></div>
+          </div>
+        </div>
+        <button type="button" class="go" id="stand">Back to the plan</button>
+      </section>
+
+      <!-- ===== CONFERENCE SYSTEM: over a live 3D room (source/room.js).
+           Keep these five sections; you can change their text. data-label is the name in the row at the bottom ===== -->
+      <section id="conf" class="stage" aria-label="Conference systems">
+        <picture>
+          <source media="(min-aspect-ratio: 4/5)" srcset="img/conf/wide.webp" />
+          <img src="img/conf/tall.webp" alt="A round conference table with a microphone at every seat, a ring screen above it and a camera" loading="lazy" />
+        </picture>
+        <canvas id="room" aria-hidden="true"></canvas>
+        <div class="shot mid on" data-label="Microphones">
+          <div>
+            <h2>A microphone at every seat</h2>
+            <p>One press to speak, and the red ring shows who is live. Each unit is set so that no voice is lost.</p>
+            <div class="acts"><button type="button" class="go" id="voice">Try it with your voice</button></div>
+            <p class="note" id="voice-note" aria-live="polite">Hear yourself through the room. Nothing is recorded.</p>
+          </div>
+        </div>
+        <div class="shot mid" data-label="Conference">
+          <div>
+            <h2>Conference systems where every voice is heard</h2>
+            <p>
+              We install and look after conference, PA, sound, lighting, screen and CCTV systems for dealers, schools,
+              offices and halls in Punjab, Chandigarh and Jammu &amp; Kashmir.
+            </p>
+            <div class="acts">
+              <a class="go" href="#talk" data-kind="Conference system">Ask for a site visit</a>
+              <a class="txt" href="#talk" data-who="Dealer or seller">I am a dealer</a>
+            </div>
+          </div>
+        </div>
+        <div class="shot mid right" data-label="Chairman">
+          <div>
+            <h2>The chairman can always step in</h2>
+            <p>One priority button stops every other microphone, so a meeting never turns into a shouting match.</p>
+            <div class="acts"><button type="button" class="go" id="priority">Press the priority button</button></div>
+          </div>
+        </div>
+        <div class="shot mid" data-label="Camera">
+          <div>
+            <h2>A camera that turns to the speaker</h2>
+            <p>Someone starts to speak and the camera finds them. The screen in the room and the online call both see the face.</p>
+          </div>
+        </div>
+        <div class="shot mid right" data-label="Online">
+          <div>
+            <h2>Two cities, one table</h2>
+            <p id="mode-text" aria-live="polite">
+              People in another office join on the screen, see who is speaking, and are heard clearly in the room.
+            </p>
+            <div class="mode" role="group" aria-label="Kind of conference">
+              <button type="button" data-mode="room" aria-pressed="false">Offline</button
+              ><button type="button" data-mode="online" aria-pressed="true">Online</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 3D HALL: the words over the animation. Keep these seven sections; you can change their text.
+           data-label is the name in the row at the bottom ===== -->
+      <div id="shots" class="stage" role="region" aria-label="Halls and auditoriums">
+        <section class="shot on" data-label="Hall">
+          <div>
+            <h2>Audio video installation for halls, schools and offices</h2>
             <div>
               <p>
-                We mount, wire, tune and look after AV equipment across Punjab, Chandigarh and Jammu &amp;
+                We mount, wire, tune and look after AV and CCTV equipment across Punjab, Chandigarh and Jammu &amp;
                 Kashmir, for the dealers who sell it and the people who use it.
               </p>
               <a class="go" href="#talk">Ask for a site visit</a>
             </div>
           </div>
         </section>
-        <section class="shot mid">
+        <section class="shot mid" data-label="LED wall">
           <div>
             <h2>LED walls, built cabinet by cabinet</h2>
             <p>
@@ -72,7 +214,7 @@
             </p>
           </div>
         </section>
-        <section class="shot mid right">
+        <section class="shot mid right" data-label="Sound">
           <div>
             <h2>Sound that reaches the last row</h2>
             <p>
@@ -81,7 +223,7 @@
             </p>
           </div>
         </section>
-        <section class="shot mid">
+        <section class="shot mid" data-label="Desk">
           <div>
             <h2>One desk that runs the room</h2>
             <p>
@@ -90,16 +232,290 @@
             </p>
           </div>
         </section>
-        <section class="shot mid right">
+        <section class="shot low mid right" data-label="Podium">
           <div>
-            <h2>Handed over working</h2>
+            <h2>A podium ready for every speaker</h2>
             <p>
-              You get a handover sheet with photos and serial numbers, a live demo, and one number to call for
-              service.
+              Microphones, a screen and laptop connections in one place, with the cables hidden and speech checked for clarity.
+            </p>
+          </div>
+        </section>
+        <section class="shot low mid" data-label="CCTV">
+          <div>
+            <h2>CCTV and surveillance, seen on one screen</h2>
+            <p>
+              Cameras placed for the views you need, cabled back to the recorder, with live view on your phone.
+              A yearly contract (AMC) can cover them along with your AV system.
+            </p>
+          </div>
+        </section>
+        <section class="shot low mid right" data-label="Lighting">
+          <div>
+            <h2>Lighting that sets the mood</h2>
+            <p>
+              Stage and hall lights hung, wired and focused, with ready scenes for a speech, a show or an award
+              night that your operator can run from the desk.
             </p>
           </div>
         </section>
       </div>
+
+      <!-- ===== PA SYSTEM: press a zone and the announcement travels there ===== -->
+      <section class="band" id="pa">
+        <div class="in">
+          <div class="top">
+            <div>
+              <h2>One announcement, every room</h2>
+              <p>
+                A PA system carries a bell, a notice or an emergency message to the places you choose. Press a zone to
+                see where it goes.
+              </p>
+            </div>
+          </div>
+          <div class="desk">
+            <div class="mic">
+              <span class="pic"><img src="img/products/pamic.webp" alt="Paging microphone" width="480" height="480" loading="lazy" decoding="async" /></span>
+              <button type="button" id="all-zones" aria-pressed="false">Call every zone</button>
+            </div>
+            <ul class="zones">
+              <li><button type="button" aria-pressed="false"><span class="pic"><img src="img/products/horn.webp" alt="" width="480" height="480" loading="lazy" decoding="async" /></span><b>Gate and ground</b><i>Horn speakers</i></button></li>
+              <li><button type="button" aria-pressed="false"><span class="pic"><img src="img/products/ceiling.webp" alt="" width="480" height="480" loading="lazy" decoding="async" /></span><b>Corridors and classes</b><i>Ceiling speakers</i></button></li>
+              <li><button type="button" aria-pressed="false"><span class="pic"><img src="img/products/column.webp" alt="" width="480" height="480" loading="lazy" decoding="async" /></span><b>Prayer and assembly hall</b><i>Column speakers</i></button></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PRODUCTS: one <li> per product. data-set is the filter it belongs to ===== -->
+      <section class="band" id="products">
+        <div class="in">
+          <div class="top">
+            <div>
+              <h2>Products we work with</h2>
+              <p><span class="mouse">Move over a product to turn it around.</span> Press one to ask about it.</p>
+            </div>
+            <div class="sets" role="group" aria-label="Show">
+              <button type="button" data-show="all" aria-pressed="true">All</button>
+              <button type="button" data-show="conf" aria-pressed="false">Conference</button>
+              <button type="button" data-show="screen" aria-pressed="false">Screens and teaching</button>
+              <button type="button" data-show="sound" aria-pressed="false">Sound and PA</button>
+              <button type="button" data-show="led" aria-pressed="false">LED walls</button>
+              <button type="button" data-show="light" aria-pressed="false">Lighting and CCTV</button>
+            </div>
+          </div>
+          <ul id="shelf" class="short">
+            <li data-set="conf" class="big lead first">
+              <a href="#talk" data-kind="Conference system" data-item="Conference system">
+                <span class="pic" data-spin="conference"><img src="img/products/conference.webp" alt="" width="480" height="480" loading="lazy" decoding="async" /></span>
+                <b>Conference system</b><i>Chairman and delegate units</i>
+              </a>
+            </li>
+            <li data-set="conf" class="first">
+              <a href="#talk" data-kind="Conference system" data-item="PTZ camera">
+                <span class="pic" data-spin="ptz"><img src="img/products/ptz.webp" alt="" width="480" height="480" loading="lazy" decoding="async" /></span>
+                <b>PTZ camera</b><i>Turns to whoever is speaking</i>
+              </a>
+            </li>
+            <li data-set="conf" class="first">
+              <a href="#talk" data-kind="Conference system" data-item="Speakerphone">
+                <span class="pic" data-spin="speakerphone"><img src="img/products/speakerphone.webp" alt="" width="480" height="480" loading="lazy" decoding="async" /></span>
+                <b>Speakerphone</b><i>For small meeting rooms</i>
+              </a>
+            </li>
+            <li data-set="conf">
+              <a href="#talk" data-kind="Video conferencing room" data-item="Webcam">
+                <span class="pic" data-spin="webcam"><img src="img/products/webcam.webp" alt="" width="480" height="480" loading="lazy" decoding="async" /></span>
+                <b>Webcam</b><i>For a desk or a small room</i>
+              </a>
+            </li>
+            <li data-set="screen" class="big lead first">
+              <a href="#talk" data-kind="Interactive panel or projector" data-item="Interactive flat panel">
+                <span class="pic" data-spin="ifp"><img src="img/products/ifp.webp" alt="" width="480" height="480" loading="lazy" decoding="async" /></span>
+                <b>Interactive flat panel</b><i>Touch screen for classrooms</i>
+              </a>
+            </li>
+            <li data-set="screen">
+              <a href="#talk" data-kind="Interactive panel or projector" data-item="Interactive board">
+                <span class="pic" data-spin="board"><img src="img/products/board.webp" alt="" width="480" height="480" loading="lazy" decoding="async" /></span>
+                <b>Interactive board</b><i>Write, touch and save</i>
+              </a>
+            </li>
+            <li data-set="screen">
+              <a href="#talk" data-kind="Interactive panel or projector" data-item="OPS computer">
+                <span class="pic" data-spin="ops"><img src="img/products/ops.webp" alt="" width="480" height="480" loading="lazy" decoding="async" /></span>
+                <b>OPS computer</b><i>Slides into the panel</i>
+              </a>
+            </li>
+            <li data-set="screen">
+              <a href="#talk" data-kind="Interactive panel or projector" data-item="Visualiser">
+                <span class="pic" data-spin="visual"><img src="img/products/visual.webp" alt="" width="480" height="480" loading="lazy" decoding="async" /></span>
+                <b>Visualiser</b><i>Shows a page to the whole class</i>
+              </a>
+            </li>
+            <li data-set="screen">
+              <a href="#talk" data-kind="LED wall or signage" data-item="Non-touch display">
+                <span class="pic" data-spin="display"><img src="img/products/display.webp" alt="" width="480" height="480" loading="lazy" decoding="async" /></span>
+                <b>Non-touch display</b><i>For signage and meeting rooms</i>
+              </a>
+            </li>
+            <li data-set="screen">
+              <a href="#talk" data-kind="LED wall or signage" data-item="Information kiosk">
+                <span class="pic" data-spin="kiosk"><img src="img/products/kiosk.webp" alt="" width="480" height="480" loading="lazy" decoding="async" /></span>
+                <b>Information kiosk</b><i>Directions and notices</i>
+              </a>
+            </li>
+            <li data-set="screen" class="first">
+              <a href="#talk" data-kind="Podium" data-item="Digital podium">
+                <span class="pic" data-spin="digitalpodium"><img src="img/products/digitalpodium.webp" alt="" width="480" height="480" loading="lazy" decoding="async" /></span>
+                <b>Digital podium</b><i>Screen, computer and microphone</i>
+              </a>
+            </li>
+            <li data-set="screen">
+              <a href="#talk" data-kind="Interactive panel or projector" data-item="Panel shutters">
+                <span class="pic" data-spin="shutter"><img src="img/products/shutter.webp" alt="" width="480" height="480" loading="lazy" decoding="async" /></span>
+                <b>Panel shutters</b><i>Writing boards that protect the panel</i>
+              </a>
+            </li>
+            <li data-set="screen">
+              <a href="#talk" data-kind="Interactive panel or projector" data-item="Floor stand">
+                <span class="pic" data-spin="stand"><img src="img/products/stand.webp" alt="" width="480" height="480" loading="lazy" decoding="async" /></span>
+                <b>Floor stand</b><i>Moves a panel between rooms</i>
+              </a>
+            </li>
+            <li data-set="sound" class="big first">
+              <a href="#talk" data-kind="Hall sound system" data-item="Line array speakers">
+                <span class="pic" data-spin="linearray"><img src="img/products/linearray.webp" alt="" width="480" height="480" loading="lazy" decoding="async" /></span>
+                <b>Line array speakers</b><i>Even sound for large halls</i>
+              </a>
+            </li>
+            <li data-set="sound">
+              <a href="#talk" data-kind="Hall sound system" data-item="Loudspeakers">
+                <span class="pic" data-spin="loudspeaker"><img src="img/products/loudspeaker.webp" alt="" width="480" height="480" loading="lazy" decoding="async" /></span>
+                <b>Loudspeakers</b><i>For halls and events</i>
+              </a>
+            </li>
+            <li data-set="sound">
+              <a href="#talk" data-kind="Hall sound system" data-item="Subwoofer">
+                <span class="pic" data-spin="sub"><img src="img/products/sub.webp" alt="" width="480" height="480" loading="lazy" decoding="async" /></span>
+                <b>Subwoofer</b><i>Deep sound for music</i>
+              </a>
+            </li>
+            <li data-set="sound" class="first-phone">
+              <a href="#talk" data-kind="Hall sound system" data-item="Column speakers">
+                <span class="pic" data-spin="column"><img src="img/products/column.webp" alt="" width="480" height="480" loading="lazy" decoding="async" /></span>
+                <b>Column speakers</b><i>Clear speech, slim shape</i>
+              </a>
+            </li>
+            <li data-set="sound">
+              <a href="#talk" data-kind="PA or announcement system" data-item="Ceiling speakers">
+                <span class="pic" data-spin="ceiling"><img src="img/products/ceiling.webp" alt="" width="480" height="480" loading="lazy" decoding="async" /></span>
+                <b>Ceiling speakers</b><i>For corridors, offices and classes</i>
+              </a>
+            </li>
+            <li data-set="sound">
+              <a href="#talk" data-kind="PA or announcement system" data-item="Horn speaker">
+                <span class="pic" data-spin="horn"><img src="img/products/horn.webp" alt="" width="480" height="480" loading="lazy" decoding="async" /></span>
+                <b>Horn speaker</b><i>For gates and open grounds</i>
+              </a>
+            </li>
+            <li data-set="sound">
+              <a href="#talk" data-kind="PA or announcement system" data-item="Paging microphone">
+                <span class="pic" data-spin="pamic"><img src="img/products/pamic.webp" alt="" width="480" height="480" loading="lazy" decoding="async" /></span>
+                <b>Paging microphone</b><i>Call one zone or all of them</i>
+              </a>
+            </li>
+            <li data-set="sound">
+              <a href="#talk" data-kind="Hall sound system" data-item="Power amplifier">
+                <span class="pic" data-spin="amp"><img src="img/products/amp.webp" alt="" width="480" height="480" loading="lazy" decoding="async" /></span>
+                <b>Power amplifier</b><i>Drives the speakers</i>
+              </a>
+            </li>
+            <li data-set="sound">
+              <a href="#talk" data-kind="Control system or DSP" data-item="Audio processor">
+                <span class="pic" data-spin="dsp"><img src="img/products/dsp.webp" alt="" width="480" height="480" loading="lazy" decoding="async" /></span>
+                <b>Audio processor</b><i>Removes echo and sets levels</i>
+              </a>
+            </li>
+            <li data-set="sound">
+              <a href="#talk" data-kind="Podium" data-item="Audio podium">
+                <span class="pic" data-spin="audiopodium"><img src="img/products/audiopodium.webp" alt="" width="480" height="480" loading="lazy" decoding="async" /></span>
+                <b>Audio podium</b><i>Podium with built-in speakers</i>
+              </a>
+            </li>
+            <li data-set="led" class="big first">
+              <a href="#talk" data-kind="LED wall or signage" data-item="Indoor LED wall">
+                <span class="pic" data-spin="ledwall"><img src="img/products/ledwall.webp" alt="" width="480" height="480" loading="lazy" decoding="async" /></span>
+                <b>Indoor LED wall</b><i>One large, smooth picture</i>
+              </a>
+            </li>
+            <li data-set="led">
+              <a href="#talk" data-kind="LED wall or signage" data-item="Outdoor LED wall">
+                <span class="pic" data-spin="ledout"><img src="img/products/ledout.webp" alt="" width="480" height="480" loading="lazy" decoding="async" /></span>
+                <b>Outdoor LED wall</b><i>Bright enough for daylight</i>
+              </a>
+            </li>
+            <li data-set="light" class="first">
+              <a href="#talk" data-kind="Auditorium lighting" data-item="Moving head light">
+                <span class="pic" data-spin="light"><img src="img/products/light.webp" alt="" width="480" height="480" loading="lazy" decoding="async" /></span>
+                <b>Moving head light</b><i>For stages and events</i>
+              </a>
+            </li>
+            <li data-set="light" class="first">
+              <a href="#talk" data-kind="CCTV or surveillance" data-item="CCTV cameras">
+                <span class="pic" data-spin="cctv"><img src="img/products/cctv.webp" alt="" width="480" height="480" loading="lazy" decoding="async" /></span>
+                <b>CCTV cameras</b><i>Dome and bullet types</i>
+              </a>
+            </li>
+          </ul>
+          <button type="button" id="more">Show all 27 products</button>
+          <!-- Real photos. Put your own site photos in img/rooms under the same names, then change the line below. -->
+          <div class="real">
+            <h3>The same equipment in real places</h3>
+            <p>
+              These are stock photos from <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a>, not
+              our own jobs. Photos of our sites will take their place after the first installations.
+            </p>
+            <ul>
+              <li class="lead">
+                <span><img src="img/rooms/conference.webp" alt="" width="1200" height="900" loading="lazy" decoding="async" /></span>
+                <b>Conference table</b><i>A microphone and a screen for everyone</i>
+              </li>
+              <li>
+                <span><img src="img/rooms/display.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /></span>
+                <b>Office display</b><i>Notices and figures for the team</i>
+              </li>
+              <li>
+                <span><img src="img/rooms/training.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /></span>
+                <b>Training room</b><i>Projector, screen and clear speech</i>
+              </li>
+              <li>
+                <span><img src="img/rooms/horns.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /></span>
+                <b>Horn speakers</b><i>Announcements across open grounds</i>
+              </li>
+              <li>
+                <span><img src="img/rooms/linearray.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /></span>
+                <b>Line array</b><i>Hung high, so the sound reaches far</i>
+              </li>
+              <li>
+                <span><img src="img/rooms/lights.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /></span>
+                <b>Stage lights</b><i>Hung, wired and focused</i>
+              </li>
+              <li>
+                <span><img src="img/rooms/camera.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /></span>
+                <b>CCTV camera</b><i>Fixed on an outside wall</i>
+              </li>
+              <li>
+                <span><img src="img/rooms/ledwall.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /></span>
+                <b>LED wall</b><i>Being built on a stage</i>
+              </li>
+              <li>
+                <span><img src="img/rooms/pa.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /></span>
+                <b>Outdoor PA speakers</b><i>For events in the open</i>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
 
       <!-- ===== SERVICES: one <li> per card ===== -->
       <section class="band" id="work">
@@ -108,8 +524,7 @@
             <div>
               <h2>What we install and service</h2>
               <p>
-                Six kinds of work, one crew, one point of contact. We handle the mounting, wiring, setup and
-                testing, and explain it to the people who will use it.
+                Eleven kinds of work, including CCTV and yearly contracts (AMC), with one crew and one point of contact. We handle the mounting, wiring, setup and testing, and show your people how to use it.
               </p>
             </div>
             <div class="nav" data-for="c-work">
@@ -122,6 +537,30 @@
           </div>
           <ul class="car" id="c-work" tabindex="0" aria-label="Services">
             <li>
+              <img src="img/conf/card.webp" alt="" loading="lazy" />
+              <div>
+                <h3>Conference systems</h3>
+                <p>Chairman and delegate microphones, wired or wireless, for meetings in the room or online.</p>
+                <a href="#talk" data-kind="Conference system">Ask about this</a>
+              </div>
+            </li>
+            <li>
+              <img src="img/pa.webp" alt="" loading="lazy" />
+              <div>
+                <h3>PA and announcements</h3>
+                <p>Paging microphone, amplifier and speakers, divided into zones you can call separately.</p>
+                <a href="#talk" data-kind="PA or announcement system">Ask about this</a>
+              </div>
+            </li>
+            <li>
+              <img src="img/lights.jpg" alt="" loading="lazy" />
+              <div>
+                <h3>Auditorium lighting</h3>
+                <p>Stage and hall lights, control, wiring and ready scenes for each kind of event.</p>
+                <a href="#talk" data-kind="Auditorium lighting">Ask about this</a>
+              </div>
+            </li>
+            <li>
               <img src="img/led.jpg" alt="" loading="lazy" />
               <div>
                 <h3>LED walls and signage</h3>
@@ -132,7 +571,7 @@
             <li>
               <img src="img/sound.jpg" alt="" loading="lazy" />
               <div>
-                <h3>Hall and PA sound</h3>
+                <h3>Hall sound</h3>
                 <p>Speaker mounting, amplifier racks, wireless microphones and tuning for the room.</p>
                 <a href="#talk" data-kind="Hall sound system">Ask about this</a>
               </div>
@@ -164,9 +603,25 @@
             <li>
               <img src="img/care.jpg" alt="" loading="lazy" />
               <div>
-                <h3>Repairs and yearly care</h3>
-                <p>Breakdown visits, fault finding and planned check-ups through the year.</p>
-                <a href="#talk" data-kind="Repair visit or yearly maintenance">Ask about this</a>
+                <h3>Repairs and breakdowns</h3>
+                <p>Breakdown visits, fault finding and repairs, even if someone else did the installation.</p>
+                <a href="#talk" data-kind="Repair visit">Ask about this</a>
+              </div>
+            </li>
+            <li>
+              <img src="img/cctv.jpg" alt="" loading="lazy" />
+              <div>
+                <h3>CCTV and surveillance</h3>
+                <p>Camera positions, cabling, recorder setup, and live view on your phone.</p>
+                <a href="#talk" data-kind="CCTV or surveillance">Ask about this</a>
+              </div>
+            </li>
+            <li>
+              <img src="img/amc.jpg" alt="" loading="lazy" />
+              <div>
+                <h3>AMC (yearly contract)</h3>
+                <p>An annual maintenance contract for your AV and CCTV, with planned check-ups through the year.</p>
+                <a href="#talk" data-kind="AMC (yearly maintenance contract)">Ask about this</a>
               </div>
             </li>
           </ul>
@@ -176,7 +631,7 @@
       <!-- ===== WHO WE HELP: four cards, each button fills in the form ===== -->
       <section class="band" id="who">
         <div class="in">
-          <h2>What do you need from us?</h2>
+          <h2>How can we help you?</h2>
           <div class="two">
             <div>
               <h3>Dealers in the region</h3>
@@ -209,7 +664,7 @@
             <div>
               <h3>Equipment that has stopped working</h3>
               <ul>
-                <li>Projectors, panels, LED walls, sound and meeting rooms</li>
+                <li>Projectors, panels, LED walls, sound, meeting rooms and CCTV</li>
                 <li>We can look at it even if someone else installed it</li>
                 <li>We list what needs fixing before any repair starts</li>
               </ul>
@@ -217,7 +672,7 @@
                 class="go"
                 href="#talk"
                 data-who="School, hall or office"
-                data-kind="Repair visit or yearly maintenance"
+                data-kind="Repair visit"
                 >Ask for a repair visit</a
               >
             </div>
@@ -251,7 +706,7 @@
             </li>
             <li>
               <h3>Care</h3>
-              <p>Repairs and planned check-ups after handover, with one number to call.</p>
+              <p>Repairs when you need them, or planned check-ups under an AMC, with one number to call.</p>
             </li>
           </ol>
         </div>
@@ -298,7 +753,7 @@
             <div>
               <h4>Check this first</h4>
               <p>
-                The camera works best at seated eye level, about 116 to 127 cm from the floor. Long tables
+                The camera works best at eye level, about 116 to 127 cm from the floor. Long tables
                 need extra microphones.
                 <a
                   href="https://www.logitech.com/en-in/business/resource-center/article/setting-up-video-meeting-space/best-practices.html"
@@ -351,27 +806,6 @@
         </div>
       </section>
 
-      <!-- ===== AREAS ===== -->
-      <section class="band" id="area">
-        <div class="in">
-          <h2>Where we work</h2>
-          <ul>
-            <li>
-              <h3>Punjab</h3>
-              <p>Ludhiana, Amritsar, Jalandhar, Patiala, Bathinda and the towns between them.</p>
-            </li>
-            <li>
-              <h3>Chandigarh</h3>
-              <p>Chandigarh city, Mohali and Panchkula.</p>
-            </li>
-            <li>
-              <h3>Jammu &amp; Kashmir</h3>
-              <p>Jammu, Srinagar and the valley, planned around the winter.</p>
-            </li>
-          </ul>
-        </div>
-      </section>
-
       <!-- ===== QUESTIONS: copy one <details> block to add a question ===== -->
       <section class="band" id="faq">
         <div class="in">
@@ -380,8 +814,8 @@
             <details open>
               <summary>Do you sell the equipment too?</summary>
               <p>
-                Right now we focus on installation and service. You buy from your dealer, or a dealer sends
-                us, and we do the site work from start to finish.
+                Installation and service come first. You can buy from your own dealer, and we do the site work. If you need a
+                product from the list on this page, ask us and we will tell you what we can arrange.
               </p>
             </details>
             <details>
@@ -406,10 +840,23 @@
               </p>
             </details>
             <details>
+              <summary>What is the difference between an offline and an online conference system?</summary>
+              <p>
+                Offline means everyone sits in one room, each with a microphone that the chairman can control. Online
+                adds a camera and a video call, so people in other places see and hear the room. One system can do both.
+              </p>
+            </details>
+            <details>
               <summary>Do you look after equipment that someone else installed?</summary>
               <p>
-                Yes. We start with an inspection visit, list what needs fixing, and then agree a repair or a
-                yearly plan.
+                Yes. We start with an inspection visit, list what needs fixing, and then agree on a repair or a yearly contract (AMC).
+              </p>
+            </details>
+            <details>
+              <summary>What does an AMC cover?</summary>
+              <p>
+                An AMC is a yearly maintenance contract. After a site visit we write down the equipment covered,
+                the number of check-ups, how breakdown visits work, which parts are included and the price.
               </p>
             </details>
             <details>
@@ -470,6 +917,7 @@
           <form id="ask">
             <label for="f-who" class="wide"
               >I am a<select id="f-who">
+                <option value="">Please choose</option>
                 <option>Dealer or seller</option>
                 <option>School, hall or office</option>
                 <option>Contractor or consultant</option>
@@ -492,12 +940,20 @@
             <label for="f-city">City of the site<input id="f-city" autocomplete="address-level2" /></label>
             <label for="f-kind" class="wide"
               >What you need<select id="f-kind">
+                <option value="">Please choose</option>
+                <option>Auditorium planning</option>
+                <option>Conference system</option>
+                <option>PA or announcement system</option>
+                <option>Auditorium lighting</option>
                 <option>Interactive panel or projector</option>
                 <option>Video conferencing room</option>
                 <option>Hall sound system</option>
                 <option>LED wall or signage</option>
                 <option>Control system or DSP</option>
-                <option>Repair visit or yearly maintenance</option>
+                <option>Podium</option>
+                <option>CCTV or surveillance</option>
+                <option>AMC (yearly maintenance contract)</option>
+                <option>Repair visit</option>
               </select></label
             >
             <label for="f-note" class="wide">About the job<textarea id="f-note" rows="3"></textarea></label>
@@ -514,27 +970,33 @@
       <div class="in">
         <div class="cols">
           <div>
-            <b data-name>AV Installation &amp; Service</b>
-            <p>Installation and service for audio video equipment in halls, schools and offices.</p>
+            <b data-name></b>
+            <p>Installation and service for audio video and CCTV equipment in halls, schools and offices.</p>
             <a class="go" href="#talk" style="margin-top: 18px">Ask for a site visit</a>
           </div>
           <div>
             <h3>Services</h3>
             <ul>
+              <li><a href="expertise.html">Auditorium planning</a></li>
+              <li><a href="#work">Conference systems</a></li>
+              <li><a href="#work">PA and announcements</a></li>
+              <li><a href="#work">Auditorium lighting</a></li>
               <li><a href="#work">LED walls and signage</a></li>
-              <li><a href="#work">Hall and PA sound</a></li>
+              <li><a href="#work">Hall sound</a></li>
               <li><a href="#work">Panels and projectors</a></li>
               <li><a href="#work">Video conferencing</a></li>
-              <li><a href="#work">Repairs and yearly care</a></li>
+              <li><a href="#work">Repairs and breakdowns</a></li>
+              <li><a href="#work">CCTV and surveillance</a></li>
+              <li><a href="#work">AMC (yearly contract)</a></li>
             </ul>
           </div>
           <div>
             <h3>Company</h3>
             <ul>
+              <li><a href="#products">Products</a></li>
               <li><a href="#who">For dealers and venues</a></li>
               <li><a href="#how">How we work</a></li>
               <li><a href="#rooms">Room guide</a></li>
-              <li><a href="#area">Areas</a></li>
               <li><a href="#faq">Questions</a></li>
             </ul>
           </div>
@@ -546,8 +1008,8 @@
           </div>
         </div>
         <div class="legal">
-          <p>Punjab, Chandigarh and Jammu &amp; Kashmir. Hall pictures are 3D illustrations.</p>
-          <a href="#shots">Back to top</a>
+          <p>Punjab, Chandigarh and Jammu &amp; Kashmir. Room and product pictures are 3D illustrations.</p>
+          <a href="#plan">Back to top</a>
         </div>
       </div>
     </footer>

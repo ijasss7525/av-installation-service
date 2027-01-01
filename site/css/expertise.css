@@ -1,0 +1,363 @@
+/* The expertise page: paper and blueprint blue. Everything shared with the main page is in style.css */
+.paper {
+  color-scheme: light;
+  --room: var(--paper);
+  --deep: var(--print);
+  background: var(--paper);
+  color: var(--dark);
+}
+.paper :is(main, footer) {
+  --ink: var(--dark);
+  --teal: var(--print);
+  --soft: color-mix(in srgb, var(--dark) 84%, #fff);
+}
+.paper header {
+  background: var(--paper);
+}
+.paper header b a {
+  line-height: 1;
+}
+.paper .go {
+  background: var(--deep);
+  color: #fff;
+}
+.paper .go:hover {
+  background: var(--dark);
+}
+.paper main section {
+  scroll-margin-top: 60px;
+}
+.paper main h1 {
+  font-size: clamp(34px, 4.1vw, 58px);
+  line-height: 1;
+}
+.paper main h2 {
+  font-size: clamp(30px, 3.3vw, 46px);
+  line-height: 1.02;
+}
+.paper main p,
+.paper main li,
+.paper main dd {
+  color: var(--soft);
+}
+.src {
+  font-size: 15px;
+}
+
+/* ===== A picture with a line to drag ===== */
+.cmp {
+  --x: 50%;
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: #d5dfe4;
+  aspect-ratio: 1280 / 860;
+}
+.cmp img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cmp img + img {
+  clip-path: inset(0 calc(100% - var(--x)) 0 0);
+}
+.cmp::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 var(--x);
+  width: 3px;
+  margin-left: -1.5px;
+  background: #fff;
+  box-shadow: 0 0 8px #0005;
+  pointer-events: none;
+}
+.cmp::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: var(--x);
+  top: 50%;
+  width: 54px;
+  height: 54px;
+  margin: -27px;
+  border-radius: 50%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d5b8c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5'/%3E%3C/svg%3E")
+      center / 30px no-repeat,
+    #fff;
+  box-shadow: 0 2px 10px #0004;
+  pointer-events: none;
+}
+.cmp:has(:focus-visible)::before {
+  outline: 3px solid var(--deep);
+  outline-offset: 3px;
+}
+.cmp input {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.cmp figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  pointer-events: none;
+}
+.cmp figcaption span {
+  background: #fff;
+  color: var(--dark);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 3px 11px;
+  border-radius: 3px;
+}
+
+/* ===== Opening ===== */
+.open {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+  align-items: stretch;
+  min-height: min(760px, 100svh);
+  padding-top: 62px;
+}
+.open > div {
+  align-self: center;
+  display: grid;
+  gap: 18px;
+  padding: 32px 40px 32px var(--pad);
+}
+.open .cmp {
+  aspect-ratio: auto;
+  min-height: 420px;
+}
+
+/* ===== Decisions: picture to the edge, words beside it ===== */
+.why {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 40px clamp(32px, 5vw, 80px);
+  padding: clamp(28px, 4vw, 56px) var(--pad) clamp(28px, 4vw, 56px) 0;
+}
+.why > div {
+  display: grid;
+  gap: 16px;
+  max-width: 500px;
+}
+.why.flip {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  padding: clamp(28px, 4vw, 56px) 0 clamp(28px, 4vw, 56px) var(--pad);
+}
+.why.flip figure {
+  order: 2;
+}
+.why.flip > div {
+  justify-self: end;
+}
+.why li {
+  padding: 9px 0 9px 30px;
+  border-top: 1px solid color-mix(in srgb, var(--print) 20%, transparent);
+  position: relative;
+}
+.why li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 17px;
+  width: 13px;
+  height: 6px;
+  border: solid var(--deep);
+  border-width: 0 0 2.5px 2.5px;
+  rotate: -45deg;
+}
+
+/* ===== Everything else ===== */
+.also {
+  padding: clamp(48px, 6vw, 84px) var(--pad);
+}
+.also dl {
+  margin: 28px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px clamp(28px, 4vw, 56px);
+}
+.also dt,
+.get b {
+  font:
+    800 24px/1.1 "Big Shoulders",
+    "Arial Narrow",
+    sans-serif;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.also dd {
+  margin: 0;
+}
+
+/* ===== Your hall, on blueprint paper ===== */
+.yours {
+  --ink: #fff;
+  --soft: #dcebf7;
+  --deep: #ffd08a;
+  background: var(--print);
+  color: #fff;
+  padding: clamp(44px, 5vw, 76px) var(--pad);
+}
+.in2 {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 36px clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+.in2 > div {
+  display: grid;
+  gap: 14px;
+}
+.yours .try {
+  grid-template-columns: 1fr auto;
+}
+.yours .try input {
+  grid-row: 2;
+  grid-column: 1 / -1;
+}
+.yours fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 24px;
+}
+.yours legend {
+  font-weight: 600;
+  padding: 0;
+}
+.yours fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+}
+.yours [type="radio"] {
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  margin: 0;
+  accent-color: #ffd08a;
+}
+#facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 24px;
+}
+#facts div {
+  display: flex;
+  flex-direction: column;
+}
+#facts dt {
+  font-size: 15px;
+  line-height: 1.35;
+}
+#facts dd {
+  margin: 0;
+  font:
+    800 30px/1.15 "Big Shoulders",
+    "Arial Narrow",
+    sans-serif;
+  color: #fff;
+}
+.yours .go {
+  justify-self: start;
+  background: #fff;
+  color: var(--dark);
+}
+.yours .go:hover {
+  background: #ffd08a;
+}
+#draw {
+  width: 100%;
+  height: min(620px, 80svh);
+  display: block;
+}
+#draw * {
+  vector-effect: non-scaling-stroke;
+}
+
+/* ===== What you get ===== */
+.get {
+  padding: clamp(48px, 6vw, 84px) var(--pad);
+  display: grid;
+  gap: 26px;
+}
+.get ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px clamp(24px, 3vw, 44px);
+}
+.get b {
+  display: block;
+}
+.get .go {
+  justify-self: start;
+}
+.paper footer {
+  background: color-mix(in srgb, var(--print) 9%, var(--paper));
+}
+.paper .legal {
+  border-color: color-mix(in srgb, var(--dark) 20%, transparent);
+}
+@media (max-width: 860px) {
+  .open,
+  .why,
+  .why.flip,
+  .in2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .open > div {
+    padding: 26px var(--pad) 24px;
+  }
+  .open .cmp {
+    aspect-ratio: 1 / 1;
+    min-height: 0;
+  }
+  .why,
+  .why.flip {
+    padding: 26px 0;
+    gap: 22px;
+  }
+  .why > div,
+  .why.flip > div {
+    order: 2;
+    justify-self: start;
+    max-width: none;
+    padding: 0 var(--pad);
+  }
+  .why.flip figure {
+    order: 0;
+  }
+  .also dl,
+  .get ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #draw {
+    height: 440px;
+  }
+}
+@media (max-width: 560px) {
+  .also dl,
+  .get ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

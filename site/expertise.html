@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Our expertise: planning sound, light and screens for halls</title>
+    <meta name="claude:search" content="Expertise page of TechSolutionz on planning auditoriums. Visitors drag a line between wrong and right speaker positions, light angles and screen sizes, pick a colour for the page, and draw their own hall size to get a first estimate of screen height, pixel pitch and sound delay." />
+    <meta
+      name="description"
+      content="How we plan an auditorium: speaker positions, stage light, screen size, podium, cables and cameras, each with a reason. Try your own hall size and get a first estimate."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%238e1226'/%3E%3Crect x='5' y='8' width='22' height='13' rx='1.5' fill='%23fff1e2'/%3E%3Cpath d='M11 26h10' stroke='%236fe3d2' stroke-width='3'/%3E%3C/svg%3E"
+    />
+    <meta name="theme-color" content="#e9eef0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@700;800&family=Figtree:wght@400;500;600&display=swap"
+    />
+    <script src="js/look.js"></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/expertise.css" />
+    <script defer src="contact.js"></script>
+    <script defer src="js/expertise.js"></script>
+  </head>
+  <body class="paper">
+    <header class="teal blue">
+      <b><a href="index.html"><span data-name></span><small>AV installation and service</small></a></b>
+      <a href="index.html">Home</a><a href="#sound">Sound</a><a href="#light">Light</a><a href="#view">Screen</a><a href="#also">Everything else</a><a href="#yours">Your hall</a>
+      <details id="looks">
+        <summary>Colour</summary>
+        <div>
+          <button type="button" data-look-to="blue" style="--c: #8db9d3">Blue</button><button type="button" data-look-to="sage" style="--c: #a3bd9c">Sage green</button
+          ><button type="button" data-look-to="peach" style="--c: #ebb394">Peach</button><button type="button" data-look-to="lavender" style="--c: #b3a9d6">Lavender</button
+          ><button type="button" data-look-to="red" style="--c: #b3293f">Stage red</button>
+        </div>
+      </details>
+      <details id="menu">
+        <summary>Menu</summary>
+        <div>
+          <a href="index.html">Home</a><a href="#sound">Sound</a><a href="#light">Light</a><a href="#view">Screen</a><a href="#also">Everything else</a><a href="#yours">Your hall</a>
+        </div>
+      </details>
+      <a class="go" href="index.html#talk">Contact</a>
+    </header>
+    <main>
+      <!-- ===== OPENING: drag the line from the drawing to the finished hall ===== -->
+      <section class="open">
+        <div>
+          <h1>Everything in your hall has a right place. We find it first.</h1>
+          <p>
+            A hall goes wrong on paper long before it goes wrong on stage. So we draw it, test it on the drawing, and only
+            then start fixing things to walls.
+          </p>
+          <div class="acts">
+            <a class="go" href="#yours">Try your hall size</a>
+            <a class="txt" href="index.html#talk">Ask for a site visit</a>
+          </div>
+        </div>
+        <figure class="cmp">
+          <img src="img/expert/night.webp" alt="The finished hall on the evening of a show" width="1280" height="860" fetchpriority="high" />
+          <img src="img/expert/drawing.webp" alt="The same hall as a white model on a blueprint" width="1280" height="860" fetchpriority="high" />
+          <input type="range" min="0" max="100" value="30" aria-label="Compare the plan with the finished hall" />
+          <figcaption><span>The plan</span><span>The evening</span></figcaption>
+        </figure>
+      </section>
+
+      <!-- ===== THREE DECISIONS, each with a wrong and a right picture ===== -->
+      <section class="why" id="sound">
+        <figure class="cmp">
+          <img src="img/expert/sound-right.webp" alt="Speakers hung higher: most of the floor is the same colour" width="1280" height="860" loading="lazy" />
+          <img src="img/expert/sound-wrong.webp" alt="Speakers hung low: the floor near the stage is red" width="1280" height="860" loading="lazy" />
+          <input type="range" min="0" max="100" value="50" aria-label="Compare low speakers with higher speakers" />
+          <figcaption><span>Hung too low</span><span>Hung for the room</span></figcaption>
+        </figure>
+        <div>
+          <h2>Where the speakers hang</h2>
+          <p>
+            Louder is not the answer when the back of the hall cannot follow. Height and angle are. A speaker that is further from
+            everyone treats the front and the back of the hall more alike.
+          </p>
+          <ul>
+            <li>Height, angle and number of speakers, drawn for your room</li>
+            <li>What the ceiling or wall must carry, checked before we hang anything</li>
+            <li>A delay for speakers near the back, so both sounds arrive together</li>
+          </ul>
+          <p class="src">
+            How evenly a hall is covered can be measured. There is a published method for it:
+            <a href="https://www.avixa.org/resources/standards/audio-coverage-uniformity" target="_blank" rel="noopener">AVIXA audio coverage uniformity</a>.
+          </p>
+        </div>
+      </section>
+
+      <section class="why flip" id="light">
+        <figure class="cmp">
+          <img src="img/expert/light-right.webp" alt="Light from 45 degrees: the stage is lit and the picture stays clear" width="1280" height="860" loading="lazy" />
+          <img src="img/expert/light-wrong.webp" alt="Light from too low: it falls on the LED screen and washes the picture out" width="1280" height="860" loading="lazy" />
+          <input type="range" min="0" max="100" value="50" aria-label="Compare flat light with light at 45 degrees" />
+          <figcaption><span>Too flat</span><span>At 45 degrees</span></figcaption>
+        </figure>
+        <div>
+          <h2>Where the light comes from</h2>
+          <p>
+            Hang the lights too low and they shine on the LED screen and into the speaker’s eyes. Hang them straight above and
+            faces go dark. In between, the stage is bright, the picture stays clear and cameras see well.
+          </p>
+          <ul>
+            <li>Front light for faces, colour for the background, kept apart</li>
+            <li>No light falling on the LED wall or the projector screen</li>
+            <li>Ready scenes for a speech, a show and cleaning the hall</li>
+          </ul>
+          <p class="src">
+            About 45 degrees above the eye line gives good visibility and looks natural:
+            <a href="https://blog.etcconnect.com/stage-lighting-design-part-5" target="_blank" rel="noopener">ETC on lighting angles</a>.
+          </p>
+        </div>
+      </section>
+
+      <section class="why" id="view">
+        <figure class="cmp">
+          <img src="img/expert/screen-right.webp" alt="A large screen: the whole floor is inside the reading distance" width="1280" height="860" loading="lazy" />
+          <img src="img/expert/screen-wrong.webp" alt="A small screen: most of the floor is too far away to read it" width="1280" height="860" loading="lazy" />
+          <input type="range" min="0" max="100" value="50" aria-label="Compare a small screen with a large screen" />
+          <figcaption><span>Screen too small</span><span>Sized for the hall</span></figcaption>
+        </figure>
+        <div>
+          <h2>How large the screen must be</h2>
+          <p>
+            A screen that looks huge in a showroom can look small in your hall. We measure how far away people will be, and work
+            out the picture height and the pixel pitch from that.
+          </p>
+          <ul>
+            <li>Picture height from the longest distance, pixel pitch from the shortest</li>
+            <li>The podium placed where it never blocks the picture</li>
+            <li>More screens further back when one is not enough</li>
+          </ul>
+          <p class="src">
+            For detailed text, stay within about four screen heights. For slides, about six:
+            <a href="https://epson.com/displaysizematters" target="_blank" rel="noopener">Epson screen size guide</a>.
+          </p>
+        </div>
+      </section>
+
+      <!-- ===== EVERYTHING ELSE ON THE DRAWING ===== -->
+      <section class="also" id="also">
+        <h2>And everything else on the drawing</h2>
+        <dl>
+          <div><dt>Podium and microphones</dt><dd>Microphones are kept behind the line of the speakers, because that is where whistling starts. The podium gets its power, laptop and network points in the floor below it.</dd></div>
+          <div><dt>Cables and power</dt><dd>Signal and power cables run on separate routes, with spare pipes for later. We mark every box in the wall before the plaster and the paint.</dd></div>
+          <div><dt>Control desk and rack</dt><dd>The operator works inside the hall, not behind glass, so they hear what you hear. The rack gets air, earthing and space to work.</dd></div>
+          <div><dt>Cameras and CCTV</dt><dd>Entrances, aisles and the stage are each given their own camera view. Recording and live streaming share the same plan.</dd></div>
+          <div><dt>Conference rooms</dt><dd>A microphone for everyone at the table, chairman priority, and a camera at eye level, for meetings in the room or online.</dd></div>
+          <div><dt>Repairs and AMC</dt><dd>Every cable and setting is labelled and noted, so a fault can be traced quickly, by us or by anyone else you call.</dd></div>
+        </dl>
+      </section>
+
+      <!-- ===== YOUR HALL: a first drawing from two sizes (js/expertise.js) ===== -->
+      <section class="yours" id="yours">
+        <div class="in2">
+          <div>
+            <h2>Draw your own hall</h2>
+            <p>Two sizes are enough for a first idea.</p>
+            <div class="try"><label for="h-long">Length</label><input id="h-long" type="range" min="10" max="45" step="0.5" value="26" /><output for="h-long"></output></div>
+            <div class="try"><label for="h-wide">Width</label><input id="h-wide" type="range" min="7" max="32" step="0.5" value="18" /><output for="h-wide"></output></div>
+            <fieldset>
+              <legend>Mostly shown on the screen</legend>
+              <label><input type="radio" name="use" value="6" checked />Slides and videos</label>
+              <label><input type="radio" name="use" value="4" />Small text and data</label>
+            </fieldset>
+            <dl id="facts" aria-live="polite">
+              <div><dt>Hall area</dt><dd id="o-area"></dd></div>
+              <div><dt>Picture height</dt><dd id="o-screen"></dd></div>
+              <div><dt>LED pixel pitch</dt><dd id="o-pitch"></dd></div>
+              <div><dt>Sound reaches the back in</dt><dd id="o-delay"></dd></div>
+            </dl>
+            <a class="go" id="send-hall" href="index.html#talk">Send us this hall</a>
+            <p class="src">
+              A first estimate, with a stage at one end. We confirm it with measurements on site. Screen height
+              follows the <a href="https://epson.com/displaysizematters" target="_blank" rel="noopener">Epson guide</a>, pixel pitch the
+              <a href="https://www.christiedigital.com/spotlight/how-to-choose-the-right-pixel-pitch/" target="_blank" rel="noopener">Christie guide</a>.
+            </p>
+          </div>
+          <svg id="draw" role="img" aria-label="Plan of your hall with the stage, screen, speakers and distances"></svg>
+        </div>
+      </section>
+
+      <!-- ===== WHAT YOU HOLD IN YOUR HAND ===== -->
+      <section class="get">
+        <h2>What you get before any work starts</h2>
+        <ol>
+          <li><b>A drawing</b>Every speaker, light, screen and camera in its place, with measurements.</li>
+          <li><b>A cable plan</b>Routes, boxes and power points for your electrician.</li>
+          <li><b>A list of what is missing</b>What the building needs before we can begin.</li>
+          <li><b>A date</b>When we start, and how long it takes.</li>
+        </ol>
+        <p>
+          We plan the audio, video and lighting. Your architect and structural engineer stay in charge of the building, and we work
+          from their drawings.
+        </p>
+        <a class="go" href="index.html#talk" id="last-go">Ask for a site visit</a>
+      </section>
+    </main>
+    <footer>
+      <div class="in">
+        <div class="cols">
+          <div>
+            <b data-name></b>
+            <p>Planning, installation and service for audio video and CCTV equipment in halls, schools and offices.</p>
+          </div>
+          <div>
+            <h3>This page</h3>
+            <ul>
+              <li><a href="#sound">Sound</a></li>
+              <li><a href="#light">Light</a></li>
+              <li><a href="#view">Screen</a></li>
+              <li><a href="#yours">Your hall</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Main page</h3>
+            <ul>
+              <li><a href="index.html#work">Services</a></li>
+              <li><a href="index.html#products">Products</a></li>
+              <li><a href="index.html#who">For dealers and venues</a></li>
+              <li><a href="index.html#faq">Questions</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Contact</h3>
+            <ul id="foot">
+              <li><a href="index.html#talk">Send an enquiry</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="legal">
+          <p>Punjab, Chandigarh and Jammu &amp; Kashmir. The pictures are 3D illustrations of a sample hall.</p>
+          <a href="#">Back to top</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
