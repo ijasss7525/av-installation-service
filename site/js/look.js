@@ -43,7 +43,7 @@
       .querySelectorAll("[data-look-to]")
       .forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.lookTo === root.dataset.look)));
   const links = () =>
-    document.querySelectorAll('a[href^="expertise.html"], a[href^="index.html"]').forEach((a) => {
+    document.querySelectorAll('a[href*=".html"]:not([href*=":"])').forEach((a) => {
       const url = new URL(a.getAttribute("href"), "https://x/");
       url.searchParams.set("look", root.dataset.look);
       a.setAttribute("href", url.pathname.slice(1) + url.search + url.hash);

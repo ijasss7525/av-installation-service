@@ -154,6 +154,17 @@ if (hall.has("long") && hall.has("wide")) {
     (hall.get("screen") === "text" ? "The screen shows small text and data." : "The screen shows slides and videos.");
 }
 
+// A question from a service page (js/services.js) chooses the service and starts the message
+let ask = { kind: new URLSearchParams(location.search).get("kind") };
+try {
+  ask = JSON.parse(sessionStorage.getItem("ask")) || ask;
+  sessionStorage.removeItem("ask");
+} catch {}
+if ([...byId("f-kind").options].some((option) => option.value && option.value === ask.kind)) {
+  byId("f-kind").value = ask.kind;
+  if (ask.note) byId("f-note").value = ask.note;
+}
+
 // ---------- Slides that change by themselves when nobody touches the page ----------
 
 const lessMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
