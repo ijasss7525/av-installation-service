@@ -473,7 +473,7 @@ document.addEventListener("scenes", () => {
 });
 function loadScenes() {
   const script = document.createElement("script");
-  script.src = "js/scenes.js?v=2";
+  script.src = "js/scenes.js?v=3";
   script.onerror = () => byId("wait")?.remove();
   document.body.append(script);
 }

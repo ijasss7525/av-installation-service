@@ -29,7 +29,7 @@ export function startHall({ onReady, onLost }) {
   add(new T.PlaneGeometry(40, 60), M("#2a060d", 0.95), 0, -0.02, 18).rotation.x = -Math.PI / 2;
   add(new T.PlaneGeometry(40, 16), M("#3a0812", 1), 0, 7, -3.4);
   add(new T.BoxGeometry(23, 1, 7), M("#5b2418", 0.32, 0.1), 0, 0.5, -0.2);
-  const lip = add(
+  add(
     new T.BoxGeometry(23, 0.05, 0.05),
     new T.MeshBasicMaterial({ color: new T.Color("#ffb98a").multiplyScalar(2) }),
     0,
@@ -225,7 +225,7 @@ gl_FragColor=vec4(c*c*.92,1.);}`,
     b.rotation.z = (i - 3) * 0.05;
     b.rotation.x = 0.1;
     beams.push(b);
-    const h = add(new T.CylinderGeometry(0.16, 0.2, 0.5, 20), black, x, 9.85, 2.6);
+    add(new T.CylinderGeometry(0.16, 0.2, 0.5, 20), black, x, 9.85, 2.6);
   }
   // lectern, control desk
   {

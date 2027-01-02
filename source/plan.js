@@ -440,7 +440,6 @@ export function startPlan({ canvas, section, tip, onReady, onLost }) {
     bar.add(g);
     return { g, lens, x };
   });
-  const beamUniforms = { tone: { value: new T.Color("#ffc76a") } };
   const beamMaterial = (colour, strong) =>
     new T.ShaderMaterial({
       uniforms: { c: { value: new T.Color(colour) }, o: { value: 0 }, strong: { value: strong } },

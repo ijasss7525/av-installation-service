@@ -156,12 +156,11 @@ export function startRoom({ canvas, section, onReady, onLost, tip }) {
   lamp.shadow.bias = -0.0004;
   lamp.shadow.radius = 5;
   S.add(lamp, lamp.target);
-  const rim = [-1, 1].map((s) => {
+  for (const s of [-1, 1]) {
     const l = new T.PointLight("#ffffff", 5, 18, 1.7);
     l.position.set(s * 7.5, 2.6, -5);
     S.add(l);
-    return l;
-  });
+  }
   const voiceLamp = new T.PointLight(CORAL, 0, 6, 1.8);
   voiceLamp.position.set(0, 1.3, 0);
   S.add(voiceLamp);

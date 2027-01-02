@@ -1519,11 +1519,6 @@ footer li a {
   background-clip: text;
   color: transparent;
 }
-.bars li {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  font-size: 15px;
-}
 .score i {
   grid-column: 1/-1;
   margin-top: 3px;
@@ -1602,7 +1597,6 @@ footer li a {
     column-gap: 16px;
   }
   .score .tag,
-  .score .bars,
   .score p {
     grid-column: 1/-1;
   }
