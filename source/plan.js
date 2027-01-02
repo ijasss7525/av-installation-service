@@ -2,12 +2,9 @@
 // Measurements are in metres. x goes across the hall, y up, z from the stage (minus) to the back wall (plus).
 import * as T from "three";
 import gsap from "gsap";
-import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
-import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
-import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
-import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { Picture, isStill, makePace, makeRenderer, sharpness } from "./gpu.js";
 
 // ---------- The hall ----------
 const MID = -26; // the front of the stage is an arc around this point
@@ -36,9 +33,9 @@ export const PLANS = {
   red: { gear: "#5a2f38", even: "#3f86ad", paper: "#f3ecea", sheet: "#8e1226", line: "#8a3a46", night: "#1a070b", wall: "#4a1119", panel: "#7a1a26", cloth: "#9c1226", floor: "#4a2c26" },
 };
 
-export function startPlan({ canvas, section, tip, onReady }) {
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const R = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+export function startPlan({ canvas, section, tip, onReady, onLost }) {
+  const still = isStill();
+  const R = makeRenderer(canvas, onLost);
   R.toneMapping = T.NeutralToneMapping;
   R.shadowMap.enabled = true;
   R.shadowMap.type = T.PCFSoftShadowMap;
@@ -800,21 +797,16 @@ export function startPlan({ canvas, section, tip, onReady }) {
   };
 
   // ---------- Drawing ----------
-  const comp = new EffectComposer(R, new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, samples: 4 }));
-  const bloom = new UnrealBloomPass(new T.Vector2(256, 256), 0, 0.5, 0.85);
-  comp.addPass(new RenderPass(S, C));
-  comp.addPass(bloom);
-  comp.addPass(new OutputPass());
+  const picture = new Picture(R, S, C, { samples: 4, strength: 0, radius: 0.5, threshold: 0.85 });
+  const bloom = picture.bloom;
   let W = 0;
   let H = 0;
-  let sharp = 1;
   let dirty = true;
-  const setSharp = () => {
-    const d = Math.min(devicePixelRatio, W < 760 ? 1.6 : 1.75) * sharp;
+  const setSharp = (part = 1) => {
+    const d = sharpness(W, H, W < 760 ? 1.6 : 1.75) * part;
     R.setPixelRatio(d);
     R.setSize(W, H, false);
-    comp.setPixelRatio(d);
-    comp.setSize(W, H);
+    picture.setSize(W, H, d);
   };
   const size = () => {
     const w = canvas.clientWidth;
@@ -823,7 +815,6 @@ export function startPlan({ canvas, section, tip, onReady }) {
     W = w;
     H = h;
     C.aspect = w / h;
-    sharp = 1;
     setSharp();
     dirty = true;
   };
@@ -916,7 +907,7 @@ export function startPlan({ canvas, section, tip, onReady }) {
     C.setViewOffset(W, H, tall ? (standing ? 0 : shift * W) : cam.sx * W, tall && !standing ? 0.19 * H : 0, W, H);
     C.updateMatrixWorld();
 
-    comp.render(dt);
+    picture.render();
 
     // names, only on the first screen and only once the parts are there
     const naming = step === 0 && !standing ? clamp((s.up - 0.9) * 10) : 0;
@@ -1008,29 +999,18 @@ export function startPlan({ canvas, section, tip, onReady }) {
   }
 
   // ---------- Runs only while the section is on the screen ----------
-  let slow = 0;
-  let count = 0;
-  const guard = (ms) => {
-    if (ms > 200) return;
-    slow += ms;
-    if (++count < 45) return;
-    const each = slow / count;
-    slow = count = 0;
-    if (each > 26 && sharp > 0.45) {
-      sharp *= 0.78;
-      setSharp();
-    }
-  };
-  let visible = true;
-  new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting;
-    slow = count = 0;
-    if (!visible) label(null);
-  }).observe(section);
+  const pace = makePace({ section, setSharp, rest: () => picture.rest() });
+  let seen = true;
   const frame = (time, ms) => {
-    if (!visible || document.hidden) return;
+    if (!pace.seen()) {
+      if (seen) label(null);
+      seen = false;
+      return;
+    }
+    seen = true;
     if (still) {
       const news = build();
+      if (pace.fresh()) dirty = true;
       if (!dirty && !news && !asked) return;
       dirty = false;
       draw(0);
@@ -1038,10 +1018,12 @@ export function startPlan({ canvas, section, tip, onReady }) {
       asked = false;
       return;
     }
-    guard(ms);
+    const dt = pace.next(ms, dirty || asked || opening?.isActive() || gsap.isTweening(s) || gsap.isTweening(cam));
+    if (!dt) return;
+    dirty = false;
     build();
-    ground.t.value += Math.min(ms, 60) / 1000;
-    draw(Math.min(ms, 60) / 1000);
+    ground.t.value += dt;
+    draw(dt);
     if (asked) {
       label(findSpot());
       asked = false;
@@ -1066,6 +1048,6 @@ export function startPlan({ canvas, section, tip, onReady }) {
   };
   setLook(document.documentElement.dataset.look);
   build();
-  R.compileAsync(S, C).then(begin, begin);
+  picture.prepare().then(begin, begin);
   return { go, set, standAtBack, stand, setLook, debug: { s, cam, K, C, S, R, build, draw } };
 }

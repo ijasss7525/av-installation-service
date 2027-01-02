@@ -16,6 +16,7 @@ The website is plain HTML, CSS and JavaScript. Any text editor works; VS Code is
 | Expertise page | `site/expertise.html`, `site/css/expertise.css`, `site/js/expertise.js` |
 | 3D conference room | `source/room.js` |
 | 3D hall animation | `source/hall.js` (don't change unless you want a different animation) |
+| Keeps the 3D light on slow computers | `source/gpu.js` (add `?3d=small` or `?3d=still` to the address to see it as such a computer does) |
 
 ## Everyday changes
 

@@ -1,16 +1,13 @@
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
-import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
-import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
-import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import gsap from "gsap";
 import Lenis from "lenis";
+import { Picture, isStill, makePace, makeRenderer, sharpness } from "./gpu.js";
 // Starts the 3D hall. site.js changes the screen with go(0) to go(6)
-export function startHall() {
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches,
+export function startHall({ onReady, onLost }) {
+  const still = isStill(),
     cv = document.getElementById("gl");
-  const R = new T.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: "high-performance" });
+  const R = makeRenderer(cv, onLost);
   R.toneMapping = T.ACESFilmicToneMapping;
   R.toneMappingExposure = 1.15;
   const S = new T.Scene();
@@ -345,11 +342,8 @@ gl_FragColor=vec4(c*c*.92,1.);}`,
   pl("#ff9a6a", 45, 11, 5, 7, 14);
   pl("#ffd6b8", 24, -6.4, 3.6, 5.2, 7);
   pl("#ffd0b0", 40, 6, 7, 6.5, 9);
-  const comp = new EffectComposer(R),
-    bloom = new UnrealBloomPass(new T.Vector2(256, 256), 0.42, 0.7, 0.82);
-  comp.addPass(new RenderPass(S, C));
-  comp.addPass(bloom);
-  comp.addPass(new OutputPass());
+  // screens with large pixels, as on many Windows laptops, need smoothed edges
+  const picture = new Picture(R, S, C, { samples: devicePixelRatio < 1.4 ? 4 : 0, strength: 0.42, radius: 0.7, threshold: 0.82 });
   // How strongly each thing is reacting to the mouse, 0 to 1. All 0 when nobody is hovering
   const react = { led: 0, left: 0, right: 0, desk: 0, podium: 0, cams: 0, seats: 0, rig: 0 },
     lean = new T.Vector2(),
@@ -665,21 +659,21 @@ gl_FragColor=vec4(c*c*.92,1.);}`,
     my = 0,
     cx = 0,
     cy = 0;
-  let sharp = 1; // goes down on slow devices
+  const setSharp = (part = 1) => {
+    const d = sharpness(W, H, W < 760 ? 1.5 : 1.6) * part;
+    R.setPixelRatio(d);
+    R.setSize(W, H, false);
+    picture.setSize(W, H, d);
+  };
   const size = () => {
     const w = cv.clientWidth,
       h = cv.clientHeight;
     if (w === W && Math.abs(h - H) < 90 && H) return;
     W = w;
     H = h;
-    const d = Math.min(devicePixelRatio, w < 760 ? 1.5 : 1.6);
-    R.setPixelRatio(d);
-    R.setSize(w, h, false);
-    comp.setPixelRatio(d);
-    comp.setSize(w, h);
+    setSharp();
     C.aspect = w / h;
     C.fov = w / h < 0.8 ? 66 : w / h < 1.2 ? 54 : 40;
-    sharp = 1;
     dirty = 1;
   };
   addEventListener("resize", size);
@@ -1116,64 +1110,52 @@ gl_FragColor=vec4(c*c*.92,1.);}`,
     podium();
     lighting(step_);
     watch();
-    comp.render();
+    picture.render();
   };
-  if (!still) {
+  const shots = document.getElementById("shots");
+  const pace = makePace({ section: shots, setSharp, rest: () => picture.rest() });
+  // the soft scrolling. A computer that is busy with the pictures scrolls by itself, which is smoother there
+  if (!still && !pace.level) {
     const l = new Lenis({ anchors: true });
-    gsap.ticker.add((t) => l.raf(t * 1000));
+    const roll = (t) => {
+      if (!pace.level) return l.raf(t * 1000);
+      gsap.ticker.remove(roll);
+      l.destroy();
+    };
+    gsap.ticker.add(roll);
     gsap.ticker.lagSmoothing(0);
   }
-  const shots = document.getElementById("shots");
-  // Keeps scrolling smooth: if pictures take too long, the hall is drawn a little less sharp
-  let slow = 0,
-    drawn = 0;
-  const guard = (dt) => {
-    if (dt > 200) return; // the tab was asleep
-    slow += dt;
-    if (++drawn < 45) return;
-    const each = slow / drawn;
-    slow = drawn = 0;
-    if (each > 26 && sharp > 0.5) {
-      sharp *= 0.78;
-      const d = Math.min(devicePixelRatio, W < 760 ? 1.5 : 1.6) * sharp;
-      R.setPixelRatio(d);
-      R.setSize(W, H, false);
-      comp.setPixelRatio(d);
-      comp.setSize(W, H);
-    }
-  };
   let seen = false;
-  gsap.ticker.add((t, dt) => {
-    const area = shots.getBoundingClientRect(),
-      on = !document.hidden && area.bottom > 0 && area.top < innerHeight;
+  const frame = (t, ms) => {
+    const on = pace.seen();
+    const show = pace.inView ? "" : "hidden"; // the canvas stays in place while the page scrolls
+    if (cv.style.visibility !== show) cv.style.visibility = show;
     if (on !== seen) {
       seen = on;
-      cv.style.visibility = on ? "" : "hidden";
       dirty = 1;
-      slow = drawn = 0;
       if (!on) tip.classList.remove("on");
     }
     if (!on) return;
     if (still) {
-      if (dirty) {
+      if (dirty || pace.fresh()) {
         dirty = 0;
         draw();
       }
       return;
     }
-    guard(dt);
-    step_ = Math.min(dt, 60) / 1000;
+    const dt = pace.next(ms, gsap.isTweening(s));
+    if (!dt) return;
+    step_ = dt;
     U.t.value += step_;
     play(step_);
     draw();
-  });
-  // gets the hover effects ready early, so the first one doesn't stutter
-  if (!still)
-    setTimeout(() => {
-      R.setRenderTarget(comp.renderTarget1);
-      R.compileAsync(S, C).catch(() => {});
-      R.setRenderTarget(null);
-    }, 1200);
+  };
+  const begin = () => {
+    draw();
+    gsap.ticker.add(frame);
+    onReady();
+  };
+  setTimeout(() => picture.prepare().then(begin, begin)); // after the colours have been painted
   document.getElementById("wait").remove();
   return { go, scene: S };
 }

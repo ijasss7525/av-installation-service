@@ -4,12 +4,9 @@
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
-import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
-import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
-import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
-import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { Reflector } from "three/addons/objects/Reflector.js";
 import gsap from "gsap";
+import { Picture, isStill, makePace, makeRenderer, sharpness } from "./gpu.js";
 
 // The light colours to choose from. wall, fin and floor are almost white; main is the colour itself
 export const LOOKS = {
@@ -20,9 +17,9 @@ export const LOOKS = {
   lavender: { wall: "#e7e5f0", fin: "#f2f1f6", floor: "#eeecf3", main: "#b3a9d6", deep: "#5b4f8c" },
 };
 
-export function startRoom({ canvas, section, onReady, tip }) {
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const R = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+export function startRoom({ canvas, section, onReady, onLost, tip }) {
+  const still = isStill();
+  const R = makeRenderer(canvas, onLost);
   R.toneMapping = T.NeutralToneMapping;
   R.toneMappingExposure = 1;
   R.shadowMap.enabled = true;
@@ -952,20 +949,14 @@ export function startRoom({ canvas, section, onReady, tip }) {
   });
 
   // ---------- Drawing ----------
-  const comp = new EffectComposer(R, new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, samples: 4 }));
-  const bloom = new UnrealBloomPass(new T.Vector2(256, 256), 0.1, 0.4, 1.05);
-  comp.addPass(new RenderPass(S, C));
-  comp.addPass(bloom);
-  comp.addPass(new OutputPass());
+  const picture = new Picture(R, S, C, { samples: 4, strength: 0.1, radius: 0.4, threshold: 1.05 });
   let W = 0;
   let H = 0;
-  let sharp = 1;
-  const setSharp = () => {
-    const d = Math.min(devicePixelRatio, W < 760 ? 1.5 : 1.6) * sharp;
+  const setSharp = (part = 1) => {
+    const d = sharpness(W, H, W < 760 ? 1.5 : 1.6) * part;
     R.setPixelRatio(d);
     R.setSize(W, H, false);
-    comp.setPixelRatio(d);
-    comp.setSize(W, H);
+    picture.setSize(W, H, d);
     people.material.uniforms.size.value = Math.min(H, W * 1.25) * d;
   };
   const size = () => {
@@ -975,7 +966,6 @@ export function startRoom({ canvas, section, onReady, tip }) {
     W = w;
     H = h;
     C.aspect = w / h;
-    sharp = 1;
     setSharp();
     dirty = true;
   };
@@ -1151,7 +1141,7 @@ export function startRoom({ canvas, section, onReady, tip }) {
     C.lookAt(tmp);
     C.fov = tall ? 68 : 40;
     C.setViewOffset(W, H, tall ? 0 : s.sx * W, tall ? 0.17 * H : 0, W, H);
-    comp.render(dt);
+    picture.render();
   };
   let zoom = 1;
 
@@ -1198,28 +1188,11 @@ export function startRoom({ canvas, section, onReady, tip }) {
   };
 
   // ---------- Runs only while the section is on the screen ----------
-  let slow = 0;
-  let drawn = 0;
-  const guard = (ms) => {
-    if (ms > 200) return;
-    slow += ms;
-    if (++drawn < 45) return;
-    const each = slow / drawn;
-    slow = drawn = 0;
-    if (each > 26 && sharp > 0.45) {
-      sharp *= 0.78;
-      setSharp();
-    }
-  };
-  let visible = true;
-  new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting;
-    slow = drawn = 0;
-  }).observe(section);
+  const pace = makePace({ section, setSharp, rest: () => picture.rest() });
   const frame = (time, ms) => {
-    if (!visible || document.hidden) return;
-    const dt = Math.min(ms, 60) / 1000;
+    if (!pace.seen()) return;
     if (still) {
+      if (pace.fresh()) dirty = true;
       if (!dirty) return;
       dirty = false;
       U.hist.value.forEach((_, i) => (U.hist.value[i] = 0.3 + 0.28 * Math.sin(i * 0.33 + 1)));
@@ -1230,7 +1203,9 @@ export function startRoom({ canvas, section, onReady, tip }) {
       draw(0);
       return;
     }
-    guard(ms);
+    const dt = pace.next(ms, dirty || live || priority > 0 || U.trip.value < 1 || gsap.isTweening(s));
+    if (!dt) return;
+    dirty = false;
     think(dt);
     draw(dt);
   };
@@ -1242,6 +1217,6 @@ export function startRoom({ canvas, section, onReady, tip }) {
     gsap.ticker.add(frame);
     onReady();
   };
-  R.compileAsync(S, C).then(begin, begin);
+  picture.prepare().then(begin, begin);
   return { go, setOnline, setVoice, setLook, press, debug: { s, U, think, draw, say, C, R, S } };
 }

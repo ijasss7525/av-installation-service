@@ -390,10 +390,14 @@ byId("gl").classList.add("near"); // the still picture of the hall shows until t
 function startHallSoon() {
   if (scenes.hall || !window.SCENES) return;
   try {
-    scenes.hall = SCENES.startHall();
+    scenes.hall = SCENES.startHall({
+      onReady() {
+        if (hallStage.now()) scenes.hall.go(hallStage.now());
+        byId("gl").classList.add("live");
+      },
+      onLost: () => byId("gl").classList.remove("live"),
+    });
     SCENES.paintHall(scenes.hall.scene, document.documentElement.dataset.look);
-    byId("gl").classList.add("live");
-    if (hallStage.now()) scenes.hall.go(hallStage.now());
   } catch (error) {
     console.error(error);
     scenes.hall = { go() {} }; // no 3D on this device: the still picture stays
@@ -411,22 +415,30 @@ function startRoomSoon() {
         if (roomStage.now()) scenes.room?.go(roomStage.now());
         byId("conf").classList.add("live");
       },
+      onLost: () => byId("conf").classList.remove("live"),
     });
   } catch (error) {
     console.error(error);
     scenes.room = { go() {}, press() {}, setLook() {}, setOnline() {}, setVoice() {} };
   }
 }
+// no 3D on this device, or the graphics card gave up: the still picture stays
+function planWithout3d() {
+  byId("plan").classList.remove("live");
+  byId("plan").classList.add("flat");
+  byId("plan").querySelectorAll("source, picture img").forEach((el) => (el[el.srcset ? "srcset" : "src"] = "img/plan/full.webp"));
+}
 document.addEventListener("scenes", () => {
-  // The other two start as soon as the visitor scrolls, or one by one when nobody has touched the page for a moment
+  // The other two start when the visitor comes near them, one by one, and never for somebody who stays at the top or leaves
   let touched = performance.now();
   ["pointermove", "pointerdown", "keydown"].forEach((name) =>
     addEventListener(name, () => (touched = performance.now()), { passive: true }),
   );
+  const near = (id) => byId(id).getBoundingClientRect().top < innerHeight * 1.7;
   const prepareOthers = () => {
     const onScroll = () => {
       startRoomSoon();
-      if (byId("shots").getBoundingClientRect().top < innerHeight * 2.2) startHallSoon();
+      if (near("shots")) startHallSoon();
       if (scenes.hall) removeEventListener("scroll", onScroll);
     };
     addEventListener("scroll", onScroll, { passive: true });
@@ -434,7 +446,7 @@ document.addEventListener("scenes", () => {
     const watch = setInterval(() => {
       if (performance.now() - touched < 1800) return;
       if (!scenes.room) startRoomSoon();
-      else if (byId("conf").classList.contains("live") || !scenes.room.debug) startHallSoon();
+      else if (near("shots") && (byId("conf").classList.contains("live") || !scenes.room.debug)) startHallSoon();
       if (scenes.hall) clearInterval(watch);
     }, 900);
   };
@@ -450,18 +462,18 @@ document.addEventListener("scenes", () => {
         setTimeout(prepareOthers, 5200);
         addEventListener("scroll", startRoomSoon, { once: true, passive: true });
       },
+      onLost: planWithout3d,
     });
   } catch (error) {
     console.error(error);
-    byId("plan").classList.add("flat");
-    byId("plan").querySelectorAll("source, picture img").forEach((el) => (el[el.srcset ? "srcset" : "src"] = "img/plan/full.webp")); // no 3D on this device: the still picture stays
+    planWithout3d();
     startRoomSoon();
     startHallSoon();
   }
 });
 function loadScenes() {
   const script = document.createElement("script");
-  script.src = "js/scenes.js";
+  script.src = "js/scenes.js?v=2";
   script.onerror = () => byId("wait")?.remove();
   document.body.append(script);
 }
