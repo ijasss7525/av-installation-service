@@ -10,7 +10,7 @@ const clean = (number) => {
 // ---------- Contact details, from contact.js ----------
 if (site.name) {
   document.querySelectorAll("[data-name]").forEach((el) => (el.textContent = site.name));
-  document.title = site.name + " | " + document.title;
+  document.title = document.title.replace(/[^|]*$/, " " + site.name);
 }
 const line = (text, href) => {
   const li = document.createElement("li");

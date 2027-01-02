@@ -41,7 +41,7 @@ function addLine(listId, text, link) {
 
 if (site.name) {
   document.querySelectorAll("[data-name]").forEach((el) => (el.textContent = site.name));
-  document.title = site.name + " | " + document.title;
+  document.title = document.title.replace(/[^|]*$/, " " + site.name);
 }
 
 // "reach" is the list beside the form, "foot" is the list in the footer
