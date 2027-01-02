@@ -14,6 +14,7 @@ The website is plain HTML, CSS and JavaScript. Any text editor works; VS Code is
 | Menu, card slider, enquiry form | `site/js/site.js` (rarely needed) |
 | Opening: blueprint and model of a hall | `source/plan.js` |
 | Expertise page | `site/expertise.html`, `site/css/expertise.css`, `site/js/expertise.js` |
+| Service pages (repair, auditorium, conference, CCTV, LED wall, AMC) | `site/projector-repair.html` and the five beside it, `site/css/services.css`; the blue helper on each page is `site/js/services.js` |
 | 3D conference room | `source/room.js` |
 | 3D hall animation | `source/hall.js` (don't change unless you want a different animation) |
 | Keeps the 3D light on slow computers | `source/gpu.js` (add `?3d=small` or `?3d=still` to the address to see it as such a computer does) |
